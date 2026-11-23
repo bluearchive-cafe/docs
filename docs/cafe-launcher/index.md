@@ -1,8 +1,6 @@
 # Cafe Launcher
 
-Cafe Launcher 帮助你安装和维护蔚蓝档案日服。主窗口显示安装、版本、公告和运行状态；已有官方安装时可以复用对应目录。
-
-安装、更新、修复与卸载一次只执行一项；受限操作会立即提示，不会排队。
+Cafe Launcher 帮助你安装和维护蔚蓝档案日服。主窗口显示安装、版本、公告和运行状态；已有官方安装时可以直接复用同一游戏目录。
 
 [下载发行包](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) · [安装与首次使用](/cafe-launcher/installation) · [遇到问题](/cafe-launcher/faq)
 
@@ -23,6 +21,7 @@ Cafe Launcher 帮助你安装和维护蔚蓝档案日服。主窗口显示安装
 | 选择汉化资源、填写 UID | [资源面板](/cafe-launcher/resource-panel) |
 | 删除游戏、启动器或本地数据 | [卸载与数据](/cafe-launcher/uninstall) |
 | 排查故障、导出日志与提交反馈 | [常见问题](/cafe-launcher/faq)、[反馈指南](/cafe-launcher/feedback) |
+| Windows 提示未知发布者或被 SmartScreen / 智能应用控制阻止 | [安装指南的 Windows 安全提示](/cafe-launcher/installation#windows-安全提示) |
 
 ## 主要能力 <span id="features"></span> {#主要能力}
 
@@ -34,7 +33,7 @@ Cafe Launcher 帮助你安装和维护蔚蓝档案日服。主窗口显示安装
 
 ### 下载与网络 <span id="downloads-and-networking"></span> {#下载与网络}
 
-提供官方下载源与 Cafe 下载源。支持最多 10 个并发传输、限速、暂停与继续。正常退出会保留可恢复的任务；主动停止会放弃该任务记录。代理与速度选项见[下载与网络设置](/cafe-launcher/settings#下载与网络)。
+提供官方下载源与 Cafe 下载源、最多 10 个并发传输、限速、暂停与继续。正常退出会保留可恢复的下载任务；主动停止会放弃任务记录。代理与速度选项见[下载与网络设置](/cafe-launcher/settings#下载与网络)。
 
 ### 桌面体验 <span id="desktop-experience"></span> {#桌面体验}
 
@@ -54,7 +53,7 @@ Cafe 下载源提供游戏文本、主线中配、图像视频三类汉化资源
 | macOS | Apple Silicon | 实验性，可安装、更新和修复，暂不支持启动游戏 |
 | Linux | x64 | 实验性，通过自行安装的 UMU / Proton 或 Wine 启动游戏 |
 
-发行包包含 .NET Runtime，无需另行安装。Linux 反作弊兼容性取决于运行器、Proton、驱动和游戏版本；历史实机验证不代表所有组合均可运行。准备方法见[兼容运行环境](/cafe-launcher/settings#兼容运行环境-仅-linux)。
+Windows x64 版以 Native AOT 发布，无需另行安装 .NET；macOS 与 Linux 发行包自带 .NET Runtime。Linux 反作弊兼容性取决于运行器、Proton、驱动和游戏版本；历史实机验证不代表所有组合均可运行。准备方法见[兼容运行环境](/cafe-launcher/settings#兼容运行环境-仅-linux)。
 
 ## 项目链接 <span id="project-links"></span> {#项目链接}
 

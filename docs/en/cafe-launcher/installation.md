@@ -10,7 +10,7 @@ Follow these five steps to prepare the launcher and detect or install the game. 
 | macOS Apple Silicon | .app ZIP |
 | Linux x64 | DEB, RPM, Arch package, AppImage, tar.gz |
 
-Packages include the .NET Runtime. Confirm that the game directory is writable, disk space is sufficient, and your network can reach the selected download source.
+The Windows x64 build is published as Native AOT and does not require a separate .NET installation; macOS and Linux packages include the .NET Runtime. Confirm that the game directory is writable, disk space is sufficient, and your network can reach the selected download source.
 
 > [!WARNING]
 > macOS and Linux builds are experimental. macOS cannot launch the game. Linux requires separately installed UMU / Proton or Wine, and anti-cheat compatibility is not guaranteed for your setup.
@@ -57,9 +57,22 @@ Extract the whole ZIP, then run `Cafe.Launcher.exe`. Do not run from an archive 
 
 The portable build has no standard uninstall entry. Settings and logs still use the system user data directory. Verified in-app updates work for both portable and installed builds. For manual replacement, exit first and replace the complete application directory.
 
+### Windows security warnings: SmartScreen and Smart App Control <span id="windows-安全提示"></span> {#windows-security-warnings}
+
+Cafe Launcher's Windows packages are currently not Authenticode-signed. Microsoft Defender SmartScreen may show "Windows protected your PC" or an unknown publisher, and Smart App Control on Windows 11 may block the installer or `Cafe.Launcher.exe` outright. These prompts are based on signing and reputation; they do not mean malware was detected.
+
+1. Download only from the [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) page linked here, and check the filename and version. You can verify the download against the same release's `SHA256SUMS`.
+2. If SmartScreen offers **More info**, expand it and choose **Run anyway**. Do this only after you have confirmed the source and checksum.
+3. For the portable ZIP, open its **Properties** before extracting and select **Unblock**; otherwise extracted files may keep the internet-origin mark and prompt individually.
+4. Smart App Control usually offers no **Run anyway**. Turning it off reduces protection against unsigned and untrusted programs, and turning it back on normally requires resetting or reinstalling Windows. Whether to disable it to use this app is your decision and risk.
+5. Enterprise, school, or security-software policies may prohibit unsigned programs entirely; the steps above cannot bypass those environments.
+
+> [!WARNING]
+> The maintainers do not recommend disabling SmartScreen, Smart App Control, or antivirus protection globally just to use this app. Bypassing system prompts or downloading from third-party mirrors significantly increases risk; you are responsible for any system damage, data loss, or account issues. If the signing policy changes, the release notes are authoritative.
+
 ### macOS
 
-Extract `osx-arm64.zip` and move Cafe Launcher.app to Applications. This build requires Apple Silicon. Alternatively, download `cafe-launcher.rb` from the same release and run `brew install --cask ./cafe-launcher.rb` with Homebrew installed; the cask installs its mpv dependency. The ZIP already includes the video runtime.
+Extract `osx-arm64.zip` and move Cafe Launcher.app to Applications. This build requires Apple Silicon. You can also download `cafe-launcher.rb` from the same release and run `brew install --cask ./cafe-launcher.rb` with Homebrew installed; the cask installs its mpv dependency. The ZIP already includes the video runtime.
 
 It can install, update, and repair game files; launching the Windows game is currently unavailable.
 
@@ -74,25 +87,31 @@ It can install, update, and repair game files; launching the Windows game is cur
 
 System packages provide the `cafe-launcher` command. The bundled portable Linux player requires glibc 2.35 and a libstdc++ providing `GLIBCXX_3.4.29`; on older systems it can fall back to a compatible system libmpv, or otherwise to the static background. If no window appears, launch from a terminal and install missing graphics, font, or other system libraries reported there.
 
-Packages do not install Wine, UMU, or Proton. Prepare a [compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only) before launching the game. Linux packages and AppImage suggest `YostarGames/BlueArchive_JP` for Blue Archive or `YostarGames/StellaSora_CN` for Stella Sora under your home directory. Confirm each game's location when installing it for the first time.
+Packages do not install Wine, UMU, or Proton. Prepare a [compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only) before launching the game. Linux packages and AppImage default to `YostarGames/BlueArchive_JP` under your home directory for game files.
 
 ## 4. Complete first-time setup <span id="_4-完成首次设置"></span> {#_4-complete-first-time-setup}
 
+The first-run wizard has seven steps, in order:
+
 | Step | What to confirm |
 | --- | --- |
-| Language and theme | Interface language and system, light, or dark theme |
+| Welcome | Review the global options that follow |
+| Language | Launcher interface language |
+| User agreement and privacy policy | Scroll to the end and accept; setup cannot continue without consent |
+| Game installation path | Choose a base directory or existing installation and check the final `YostarGames/BlueArchive_JP` path |
+| Download source | Official supplies original JP resources; Cafe supplies resources from the BlueArchive.Cafe Chinese localization team |
 | Proxy | Automatic detection, direct connection, or system proxy |
 | Confirm your settings | Review and finish, or return to edit an earlier step |
 
-The wizard has only these three steps and configures global preferences. It does not select a game directory or source. Choose Blue Archive JP or Stella Sora CN in the game navigation; the first Install Game action for each entry asks for its directory. Blue Archive defaults to Cafe on Chinese systems and Official elsewhere; Stella Sora offers Official only. Stable builds default to the stable update channel, and prerelease builds to beta.
+Theme and motion are not part of this wizard; adjust them later under **Settings → Appearance**. Chinese system languages default to Cafe; other languages default to Official. Stable builds default to the stable update channel, and prerelease builds to beta.
 
-Skipping setup or pressing Esc asks for confirmation before applying defaults. Settings can be changed later.
+After accepting the agreement, you can choose **Skip setup** or press Esc; the launcher asks for confirmation before applying defaults. Settings can be changed later.
 
 ## 5. Detect or install the game <span id="_5-识别或安装游戏"></span> {#_5-detect-or-install-the-game}
 
-Select the correct game entry first. Use its Select Installed Game action or Settings → Game to choose `BlueArchive_JP` for Blue Archive or `StellaSora_CN` for Stella Sora. The launcher reads `manifest.json` and `game-launcher-config.json` and detects installations with valid identity and format without downloading the whole game again. Incomplete files are filled in against the selected manifest; another game's state is not accepted as this game's installation.
+For existing files, select the `BlueArchive_JP` directory in the wizard's game installation path step, or use **Select game directory** later. The launcher reads `manifest.json` and `game-launcher-config.json` and detects valid installations without downloading the whole game again. Incomplete files are filled in against the selected manifest.
 
-For a new installation, select **Install Game** in the chosen entry and confirm its installation directory. Cancelling the directory picker starts no task. Wait for download and verification; pause and resume are available, and you can switch entries to see the background task summary.
+For a new installation, select **Install Game** and wait for download and verification. Pause and resume are available during transfer.
 
 ![Game download progress](../../assets/screenshots/download-progress.webp)
 

@@ -6,9 +6,13 @@ Find the symptom below. If it persists, retain the exact error and occurrence ti
 
 Most Windows users can use the installer; choose win-x64.zip for portable use. Apple Silicon uses osx-arm64.zip. Linux packages depend on your distribution. See the [package table](/en/cafe-launcher/installation#_2-download-the-right-package).
 
+## Windows warns about an unknown publisher or SmartScreen / Smart App Control blocks the app <span id="windows-提示未知发布者或被-smartscreen-阻止"></span> {#windows-warns-unknown-publisher-or-blocks-the-app}
+
+The packages are currently not Authenticode-signed, so Windows may show an unknown publisher, a SmartScreen warning, or block the app outright with Smart App Control. Download only from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and verify `SHA256SUMS`; when SmartScreen offers **More info**, you can choose **Run anyway**, and for the portable ZIP open **Properties** and select **Unblock** before extracting. Smart App Control usually offers no **Run anyway**; turning it off reduces protection and re-enabling it normally requires resetting or reinstalling Windows. Whether to disable it is your decision and risk. See the full steps and disclaimer in the [installation guide](/en/cafe-launcher/installation#windows-security-warnings).
+
 ## Can I reuse files downloaded by the official launcher? <span id="可以复用官方启动器下载的游戏吗"></span> {#can-i-reuse-files-downloaded-by-the-official-launcher}
 
-Yes. Use Select Installed Game or Settings → Game to choose the existing `BlueArchive_JP` directory. First-time setup only configures global language, theme, and proxy preferences. The launcher reads manifest.json and game-launcher-config.json and verifies game identity. Avoid simultaneous downloads, repairs, or other changes by both launchers.
+Yes. Select the existing `BlueArchive_JP` directory in the wizard's game installation path step or under Settings → Game. The launcher reads `manifest.json` and `game-launcher-config.json` and validates the game identity. Avoid simultaneous downloads, repairs, or other changes by both launchers.
 
 ## Downloads are slow <span id="下载速度很慢"></span> {#downloads-are-slow}
 
@@ -24,7 +28,7 @@ If still failing, record the filename and exact error, increase and save the log
 
 ## The launcher says the game is running <span id="启动器提示-游戏正在运行"></span> {#the-launcher-says-the-game-is-running}
 
-Close the game and retry. If its window has disappeared, inspect `BlueArchive.exe` or `xldr_BlueArchiveOnline_JP_loader_x64.exe` in Task Manager.
+Close the game and retry. If its window has disappeared, check Task Manager for BlueArchive.exe or xldr_BlueArchiveOnline_JP_loader_x64.exe.
 
 Linux identifies launcher-owned games and external processes mapped to the installation. An inconclusive or timed-out scan also blocks writes. Confirm the game has ended; export logs if detection remains incorrect.
 
@@ -34,27 +38,25 @@ Run Repair under Settings → Game. Remote manifest changes the checking referen
 
 ## How do Official and Cafe sources differ? <span id="官方下载源与-cafe-下载源有什么区别"></span> {#how-do-official-and-cafe-sources-differ}
 
-Official supplies original Yostar JP resources; Cafe supplies Chinese-localized resources from BlueArchive.Cafe and enables the Resource Panel. Chinese systems default to Cafe and others to Official. Change it in Settings.
+Official supplies original Yostar JP resources. Cafe supplies Chinese-localized resources from BlueArchive.Cafe and enables the Resource Panel. Chinese system languages default to Cafe; others default to Official. You can change this in Settings.
 
 Repair after switching to match the new manifest. Resource switches are saved separately for the localization UID; see [Resource Panel](/en/cafe-launcher/resource-panel).
 
 ## Settings changes did not take effect <span id="修改设置后没有生效"></span> {#settings-changes-did-not-take-effect}
 
-Check that you selected Save. Appearance preview does not persist by itself and is restored on discard. Main-window path actions save immediately; path edits inside Settings require Save. Network requests and manual update checks use saved preferences.
-
-Paths, sources, runtimes, and after-launch behavior are saved separately; theme, proxy, and speed limits are global. Save or discard a draft before leaving Settings.
+Check that you selected Save. Appearance preview does not persist by itself and is restored on discard. Main-window path actions save immediately; path edits inside Settings require Save. Network requests and manual update checks use saved preferences. Save or discard an unsaved draft before leaving Settings.
 
 ## Why did my task not start immediately? <span id="为什么另一游戏的任务没有开始"></span> {#why-did-the-other-games-task-not-start}
 
-Install, update, repair, and uninstall share one task slot. Pause keeps it, and Stop releases it only after cleanup. Blocked requests are not queued: finish or stop the current task, wait for cleanup, then try again. Launch is blocked while files are being processed.
+Install, update, repair, and uninstall share one task slot. Pausing still holds the slot, and Stop must finish cleanup before another action starts. Blocked requests are not queued; finish or stop the current task, wait for cleanup, then retry. The game cannot start while a file operation is running.
 
 ## Where are motion and color extraction settings? <span id="找不到动态效果或取色算法"></span> {#where-are-motion-and-color-extraction-settings}
 
-Motion is under Launcher Settings → Theme & Color → Theme and motion. Extraction algorithm, color variant, and neutrals are in the collapsed Advanced colors section. The extraction option appears only for wallpaper-derived accents. See [Appearance](/en/cafe-launcher/settings#appearance).
+Motion is under Settings → Appearance → Theme and motion. Extraction algorithm, color variant, and neutrals are in the collapsed Advanced colors section. The extraction option appears only for wallpaper-derived accents. See [Appearance](/en/cafe-launcher/settings#appearance).
 
 ## Video background does not play or has no sound <span id="视频背景不播放或没有声音"></span> {#video-background-does-not-play-or-has-no-sound}
 
-1. Windows x64 and Linux and macOS portable builds include the player. Linux system packages install the player dependency through the package manager. A missing or incompatible player falls back to the static background.
+1. Windows x64, the Linux portable build, and the macOS portable build include the player; Linux system packages install it through the package manager. A missing or incompatible player falls back to the static background.
 2. Choose Settings → Appearance → Background → Custom and a local .mp4, .mkv, or .webm.
 3. Restore a visible window and check whether reduced motion or system animation preferences paused playback; reduced motion shows only the first frame as a still.
 4. Volume defaults to 0. Raise it and unmute; adjustments while muted change retained volume only.
@@ -82,9 +84,9 @@ Currently no. The Apple Silicon build installs, updates, and repairs files but d
 
 Under Settings → Advanced, View Log browses loaded records, Export Logs creates a ZIP for a time range, and Open Data Directory locates originals. Exports stay local; review paths and UIDs before sharing. See [Export logs](/en/cafe-launcher/feedback#export-logs).
 
-## How do I recover damaged settings? <span id="设置文件损坏后如何恢复"></span> {#recover-damaged-settings}
+## How do I recover damaged settings? <span id="recover-damaged-settings"></span> {#recover-damaged-settings}
 
-If `settings.json` cannot be parsed, the launcher uses defaults. Before it next writes settings, it backs up the original to `settings.corrupt.json` in the [launcher data directory](/en/cafe-launcher/uninstall). If that name is already taken by a different backup, the launcher adds a number. If the file can be parsed but its version or structure is unsupported, the launcher preserves it and blocks writes. Close the launcher before restoring a valid backup.
+If `settings.json` cannot be parsed, the launcher uses default settings. Before the next write, it backs up the original as `settings.corrupt.json` in the [launcher data directory](/en/cafe-launcher/uninstall); existing backups get numeric suffixes. If the file parses but has an unsupported version or invalid structure, the launcher keeps it and refuses to overwrite. You can restore a valid backup after closing the launcher.
 
 ## How do I remove everything? <span id="如何彻底卸载"></span> {#how-do-i-remove-everything}
 
@@ -92,7 +94,7 @@ Remove the application, user data, and game directory separately. Check scope an
 
 ## Language resources are missing at startup <span id="启动时提示语言资源缺失怎么办"></span> {#language-resources-are-missing-at-startup}
 
-If startup fails and the log reports missing or unloadable language resources, download the complete package again from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases), then reinstall it or extract all of its contents. Keep the language directories and replace the full application rather than only its executable. You do not need to delete user data or game files. If it still fails, provide logs using the [feedback guide](/en/cafe-launcher/feedback).
+If startup fails and the log reports missing or unloadable language resources, download the complete package again from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and reinstall or extract it fully. Do not replace only the main executable and do not delete the package's language folders. User data and game files need no removal; if it still fails, provide logs through the [feedback guide](/en/cafe-launcher/feedback).
 
 ## v1.1.0-beta.5 crashes at startup <span id="v1-1-0-beta-5-启动器无法启动-启动即崩溃"></span> {#v1-1-0-beta-5-crashes-at-startup}
 

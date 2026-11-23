@@ -6,9 +6,13 @@
 
 Windows 通常选安装程序，需要便携运行时选 win-x64.zip。Apple Silicon 选 osx-arm64.zip，Linux 按发行版选包。完整文件名与平台限制见[安装指南](/cafe-launcher/installation#_2-下载正确的文件)。
 
+## Windows 提示“未知发布者”或被 SmartScreen / 智能应用控制阻止 <span id="windows-warns-unknown-publisher-or-blocks-the-app"></span> {#windows-提示未知发布者或被-smartscreen-阻止}
+
+发行包目前没有 Authenticode 代码签名，因此 Windows 可能显示未知发布者、SmartScreen 警告，或由智能应用控制直接阻止。只从 [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) 下载并核对 `SHA256SUMS`；SmartScreen 可在“更多信息”后选择“仍要运行”，便携 ZIP 建议在解压前右键“属性”并勾选“解除锁定”。智能应用控制通常没有“仍要运行”，关闭它会降低系统防护，且重新开启通常需要重置或重装 Windows；是否关闭由你自行判断并承担风险。完整步骤与免责声明见[安装指南](/cafe-launcher/installation#windows-安全提示)。
+
 ## 可以复用官方启动器下载的游戏吗？ <span id="can-i-reuse-files-downloaded-by-the-official-launcher"></span> {#可以复用官方启动器下载的游戏吗}
 
-可以。通过“选择已安装游戏”或“设置 → 游戏”选择现有 `BlueArchive_JP` 目录。首次向导只设置全局语言、主题和代理。启动器读取 manifest.json 和 game-launcher-config.json 并验证游戏身份。避免两个启动器同时下载、修复或修改同一目录。
+可以。在首次向导的游戏安装路径步骤或“设置 → 游戏”选择现有 `BlueArchive_JP` 目录。启动器读取 `manifest.json` 和 `game-launcher-config.json` 并验证游戏身份。避免两个启动器同时下载、修复或修改同一目录。
 
 ## 下载速度很慢 <span id="downloads-are-slow"></span> {#下载速度很慢}
 
@@ -24,7 +28,7 @@ Windows 通常选安装程序，需要便携运行时选 win-x64.zip。Apple Sil
 
 ## 启动器提示“游戏正在运行” <span id="the-launcher-says-the-game-is-running"></span> {#启动器提示-游戏正在运行}
 
-关闭游戏后重试。窗口消失但进程残留时，在任务管理器核对 `BlueArchive.exe` 或 `xldr_BlueArchiveOnline_JP_loader_x64.exe`。
+关闭游戏后重试。窗口消失但进程残留时，在任务管理器核对 BlueArchive.exe 或 xldr_BlueArchiveOnline_JP_loader_x64.exe。
 
 Linux 会识别启动器拥有的游戏及映射到安装目录的外部进程。扫描超时或无法确认时也会拒绝写入，请先确认游戏结束；持续误报时导出日志。
 
@@ -40,9 +44,7 @@ Linux 会识别启动器拥有的游戏及映射到安装目录的外部进程�
 
 ## 修改设置后没有生效 <span id="settings-changes-did-not-take-effect"></span> {#修改设置后没有生效}
 
-先确认已点击“保存”。外观的即时预览不等于持久化，放弃会恢复。主窗口路径操作立即保存，设置页路径则需保存；网络请求与手动更新检查使用已保存偏好。
-
-游戏路径、下载源、运行环境与启动后行为分别保存；主题、代理和限速等是全局偏好。未保存草稿时先保存或放弃，再离开设置。
+先确认已点击“保存”。外观的即时预览不等于持久化，放弃会恢复。主窗口路径操作立即保存，设置页路径则需保存；网络请求与手动更新检查使用已保存偏好。未保存草稿时先保存或放弃，再离开设置。
 
 ## 为什么任务没有立即开始？ <span id="why-did-the-other-games-task-not-start"></span> {#为什么另一游戏的任务没有开始}
 
@@ -50,7 +52,7 @@ Linux 会识别启动器拥有的游戏及映射到安装目录的外部进程�
 
 ## 找不到动态效果或取色算法？ <span id="where-are-motion-and-color-extraction-settings"></span> {#找不到动态效果或取色算法}
 
-动态效果在“启动器设置 → 主题与配色 → 主题与动效”。取色算法、配色变体和中性色在默认折叠的“高级配色”；取色算法仅在主题色选择“从壁纸获取”时出现。见[外观设置](/cafe-launcher/settings#外观)。
+动态效果在“设置 → 外观 → 主题与动效”。取色算法、配色变体和中性色在默认折叠的“高级配色”；取色算法仅在主题色选择“从壁纸获取”时出现。见[外观设置](/cafe-launcher/settings#外观)。
 
 ## 视频背景不播放或没有声音 <span id="video-background-does-not-play-or-has-no-sound"></span> {#视频背景不播放或没有声音}
 

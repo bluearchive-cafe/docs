@@ -1,8 +1,6 @@
 # Cafe Launcher
 
-Cafe Launcher installs and maintains Blue Archive JP. The main window shows the installation, version, notices, and session state, or you can reuse an existing official installation directory.
-
-Only one install, update, repair, or uninstall can run at a time. Rejected tasks are not queued.
+Cafe Launcher installs and maintains Blue Archive JP. The main window shows installation, version, notices, and running status; an existing official installation can reuse the same game directory.
 
 [Download](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) · [Installation and first run](/en/cafe-launcher/installation) · [Troubleshooting](/en/cafe-launcher/faq)
 
@@ -23,6 +21,7 @@ Shared screenshots show the Chinese interface and may come from earlier versions
 | Choose Chinese-localized resources and enter a UID | [Resource Panel](/en/cafe-launcher/resource-panel) |
 | Remove game files, the launcher, or local data | [Uninstall and data](/en/cafe-launcher/uninstall) |
 | Troubleshoot, export logs, and report a problem | [FAQ](/en/cafe-launcher/faq), [feedback](/en/cafe-launcher/feedback) |
+| Windows shows an unknown publisher or SmartScreen / Smart App Control blocks the app | [Windows security warnings](/en/cafe-launcher/installation#windows-security-warnings) |
 
 ## Features <span id="主要能力"></span> {#features}
 
@@ -34,7 +33,7 @@ Install, incrementally update, repair, launch, and uninstall from the main windo
 
 ### Downloads and networking <span id="下载与网络"></span> {#downloads-and-networking}
 
-Choose between the Official and Cafe sources. Use up to 10 concurrent transfers, limit speed, pause, and resume. Normal exit preserves a recoverable task; actively stopping discards its record. See [network settings](/en/cafe-launcher/settings#download-and-network).
+Choose Official or Cafe download sources, use up to 10 concurrent transfers, limit speed, pause, and resume. Normal exit preserves a recoverable download task; actively stopping discards the task record. See [network settings](/en/cafe-launcher/settings#download-and-network).
 
 ### Desktop experience <span id="桌面体验"></span> {#desktop-experience}
 
@@ -44,7 +43,7 @@ A system tray, local log viewer, and ZIP diagnostics export are included. Window
 
 ### Chinese localization resources <span id="汉化资源"></span> {#chinese-localization-resources}
 
-The Cafe source provides Chinese-localized text, main-story voice, and image/video resources. Toggle each in the [Resource Panel](/en/cafe-launcher/resource-panel) using an eight-uppercase-letter localization UID, distinct from the numeric in-game UID.
+The Cafe download source provides game text, main-story Chinese voice, and image/video resources. Toggle each in the [Resource Panel](/en/cafe-launcher/resource-panel) using an eight-uppercase-letter localization UID, distinct from the numeric UID shown in the game.
 
 ## Platform status <span id="平台状态"></span> {#platform-status}
 
@@ -54,7 +53,7 @@ The Cafe source provides Chinese-localized text, main-story voice, and image/vid
 | macOS | Apple Silicon | Experimental; install, update, and repair; no game launch |
 | Linux | x64 | Experimental; game launch through separately installed UMU / Proton or Wine |
 
-Packages include the .NET Runtime. Linux anti-cheat compatibility depends on the runner, Proton build, drivers, and game version; historical hardware testing does not establish support for every combination. See [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
+The Windows x64 build is published as Native AOT and requires no separate .NET installation; macOS and Linux packages include the .NET Runtime. Linux anti-cheat compatibility depends on the runner, Proton build, drivers, and game version; historical hardware testing does not establish support for every combination. See [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
 
 ## Project links <span id="项目链接"></span> {#project-links}
 

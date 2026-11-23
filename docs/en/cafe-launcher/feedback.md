@@ -18,7 +18,7 @@ Fill in the following, starting from a clear initial state:
 Title: action and observed result
 Launcher version / commit / build configuration:
 Operating system / architecture:
-Game version / background task:
+Game version / task state:
 Relevant download source / proxy / runner:
 Reproduction steps:
 1.
@@ -39,7 +39,7 @@ macOS and Linux are experimental; identify your environment. macOS game launch i
 4. Export to a local destination, creating `CafeLauncher_Logs_<timestamp>.zip`.
 5. Review it before attaching it yourself. Restore the old log level afterward.
 
-Export Logs is also available from the log viewer. Cancel or Esc returns to the original viewer or Settings entry and preserves the Settings draft. Exporting does not save that draft.
+You can also open Export Logs from the log viewer. Cancel or press Esc to return to the viewer or Settings entry while keeping the settings draft; exporting does not save settings.
 
 ![Diagnostics export example, Chinese interface](../../assets/screenshots/log-export.webp)
 
