@@ -4,7 +4,7 @@
 
 ## 应该下载哪个文件？ <span id="which-package-should-i-download"></span> {#应该下载哪个文件}
 
-Windows 通常选安装程序，需要便携运行时选 win-x64.zip。Apple Silicon 选 osx-arm64.zip，Linux 按发行版选包。完整文件名与平台限制见[安装指南](/cafe-launcher/installation#_2-下载正确的文件)。
+Windows 通常选安装程序，需要便携运行时选 `win-x64.zip`。Apple Silicon Mac 选 `osx-arm64.zip`，Linux 按发行版选包。完整文件名与平台限制见[安装指南](/cafe-launcher/installation#_2-下载正确的文件)。
 
 ## Windows 提示“未知发布者”或被 SmartScreen / 智能应用控制阻止 <span id="windows-warns-unknown-publisher-or-blocks-the-app"></span> {#windows-提示未知发布者或被-smartscreen-阻止}
 
@@ -12,29 +12,29 @@ Windows 通常选安装程序，需要便携运行时选 win-x64.zip。Apple Sil
 
 ## 可以复用官方启动器下载的游戏吗？ <span id="can-i-reuse-files-downloaded-by-the-official-launcher"></span> {#可以复用官方启动器下载的游戏吗}
 
-可以。在首次向导的游戏安装路径步骤或“设置 → 游戏”选择现有 `BlueArchive_JP` 目录。启动器读取 `manifest.json` 和 `game-launcher-config.json` 并验证游戏身份。避免两个启动器同时下载、修复或修改同一目录。
+可以。在首次向导的游戏安装路径步骤或“设置 → 游戏”选择现有 `BlueArchive_JP` 目录。启动器会读取 `manifest.json` 和 `game-launcher-config.json` 并验证游戏身份。避免两个启动器同时下载、修复或修改同一目录。
 
 ## 下载速度很慢 <span id="downloads-are-slow"></span> {#下载速度很慢}
 
-按顺序检查：限速是否为无限制 → 代理是否适合当前网络 → 所在磁盘空间和写入速度 → 暂停后继续。还可切换下载源重试；已有游戏切源后应修复以匹配新资源。
+按顺序检查：限速是否为无限制 → 代理是否适合当前网络 → 所在磁盘空间和写入速度 → 暂停后继续。也可以切换下载源后重试；已有游戏切源后应修复，以匹配新资源。
 
-重启可以恢复符合条件的断点任务，主动点“停止”会放弃恢复记录。
+重启可以恢复符合条件的断点任务；主动点“停止”会放弃恢复记录。
 
 ## 下载失败、校验失败或反复重试 <span id="downloads-fail-verification-fails-or-retries-keep-repeating"></span> {#下载失败、校验失败或反复重试}
 
-先关闭游戏，确认目标目录可写、空间充足，检查安全软件是否阻止 .tmp 或游戏文件写入。必要时切换下载源再修复。
+先关闭游戏，确认目标目录可写、空间充足，并检查安全软件是否阻止 `.tmp` 或游戏文件写入。必要时切换下载源再修复。
 
-仍失败时记录文件名和错误原文，提高日志级别、保存、复现并导出。操作进行时不要手动删除未知临时文件；先让启动器停止并完成收尾。
+仍失败时记录文件名和错误原文，提高日志级别、保存、复现并导出。操作进行时不要手动删除未知临时文件，先让启动器停止并完成收尾。
 
 ## 启动器提示“游戏正在运行” <span id="the-launcher-says-the-game-is-running"></span> {#启动器提示-游戏正在运行}
 
-关闭游戏后重试。窗口消失但进程残留时，在任务管理器核对 BlueArchive.exe 或 xldr_BlueArchiveOnline_JP_loader_x64.exe。
+关闭游戏后重试。窗口消失但进程残留时，在任务管理器核对 `BlueArchive.exe` 或 `xldr_BlueArchiveOnline_JP_loader_x64.exe`。
 
-Linux 会识别启动器拥有的游戏及映射到安装目录的外部进程。扫描超时或无法确认时也会拒绝写入，请先确认游戏结束；持续误报时导出日志。
+Linux 会识别启动器拥有的游戏，以及映射到安装目录的外部进程。扫描超时或无法确认时也会拒绝写入；请先确认游戏结束，持续误报时导出日志。
 
 ## 启动时提示文件缺失或大小不一致 <span id="launch-verification-reports-missing-files-or-size-mismatches"></span> {#启动时提示文件缺失或大小不一致}
 
-在“设置 → 游戏”执行修复。改为远程文件清单只更换校验依据，不修复文件；“无”可临时排查校验流程，不能证明内容完整。
+在“设置 → 游戏”执行修复。改为远程文件清单只更换校验依据，不修复文件；“无”可以临时排查校验流程，但不能证明内容完整。
 
 ## 官方下载源与 Cafe 下载源有什么区别？ <span id="how-do-official-and-cafe-sources-differ"></span> {#官方下载源与-cafe-下载源有什么区别}
 
@@ -44,7 +44,7 @@ Linux 会识别启动器拥有的游戏及映射到安装目录的外部进程�
 
 ## 修改设置后没有生效 <span id="settings-changes-did-not-take-effect"></span> {#修改设置后没有生效}
 
-先确认已点击“保存”。外观的即时预览不等于持久化，放弃会恢复。主窗口路径操作立即保存，设置页路径则需保存；网络请求与手动更新检查使用已保存偏好。未保存草稿时先保存或放弃，再离开设置。
+先确认已点击“保存”。外观的即时预览不等于持久化，放弃会恢复。主窗口路径操作立即保存，设置页路径则需保存；网络请求与手动更新检查使用已保存偏好。未保存草稿时，先保存或放弃，再离开设置。
 
 ## 为什么任务没有立即开始？ <span id="why-did-the-other-games-task-not-start"></span> {#为什么另一游戏的任务没有开始}
 
@@ -57,18 +57,18 @@ Linux 会识别启动器拥有的游戏及映射到安装目录的外部进程�
 ## 视频背景不播放或没有声音 <span id="video-background-does-not-play-or-has-no-sound"></span> {#视频背景不播放或没有声音}
 
 1. Windows x64、Linux 便携版和 macOS 便携版随包提供播放器；Linux 系统安装包由包管理器安装播放器依赖。缺少或无法加载兼容播放器时使用静态回退。
-2. 在“设置 → 外观 → 背景”选择“自定义”，使用本地 .mp4、.mkv 或 .webm。
+2. 在“设置 → 外观 → 背景”选择“自定义”，然后选择本地 `.mp4`、`.mkv` 或 `.webm`。
 3. 恢复可见窗口，检查减少动态效果或系统动画偏好是否暂停了播放；减少动态效果只会显示首帧静帧。
-4. 音量默认 0，调高音量并取消静音；静音期间调整只改变保留音量。
+4. 音量默认 0，调高音量并取消静音；静音期间调整只改变保留的音量。
 5. 播放失败时核对提示与日志，重新选择可播放文件，并确保完整发行包的视频运行库仍在。Linux 播放声音还需要正常工作的系统音频服务和 ALSA 配置。
 
-取色来自封面或首帧，不逐帧变化。失败和平台不支持都会回退内置静态背景。
+取色来自封面或首帧，不随播放逐帧变化。失败和平台不支持都会回退到内置静态背景。
 
 ## 启动器如何更新？ <span id="how-does-the-launcher-update-itself"></span> {#启动器如何更新}
 
-默认启动时检查，也可从“设置 → 关于”手动检查，使用已保存的更新通道。
+默认在启动时检查，也可从“设置 → 关于”手动检查，使用已保存的更新通道。
 
-Windows 安装版和便携版可阅读发布说明后下载，按同一版本 SHA256SUMS 校验，再“重启以更新”。缺少摘要、匹配包或更新助手时会说明原因并提供“前往发布页”。macOS 和 Linux 从发布页手动下载、安装。
+Windows 安装版和便携版可以阅读发布说明后下载，按同一版本 `SHA256SUMS` 校验，再点“重启以更新”。缺少校验值、匹配包或更新助手时，对话框会说明原因并提供“前往发布页”。macOS 和 Linux 从发布页手动下载、安装。
 
 检查失败不阻止继续使用；测试通道包含预发布，稳定通道只提供稳定版。
 
@@ -82,25 +82,25 @@ Windows 安装版和便携版可阅读发布说明后下载，按同一版本 SH
 
 ## 如何查看或导出日志？ <span id="how-do-i-view-or-export-logs"></span> {#如何查看或导出日志}
 
-进入“设置 → 高级”。“查看日志”浏览已加载记录，“导出日志”按时间范围创建 ZIP，“打开数据目录”定位原文件。导出包仍在本机，分享前核对路径、UID 等信息。步骤见[导出日志](/cafe-launcher/feedback#导出日志)。
+进入“设置 → 高级”。“查看日志”浏览已加载记录，“导出日志”按时间范围创建 ZIP，“打开数据目录”定位原文件。导出包仍在本机，分享前请核对路径、UID 等信息。步骤见[导出日志](/cafe-launcher/feedback#导出日志)。
 
 ## 设置文件损坏后如何恢复？ <span id="recover-damaged-settings"></span> {#设置文件损坏后如何恢复}
 
-如果 `settings.json` 损坏到无法解析，启动器会使用默认设置。下次写入设置前会把原文件备份到[启动器数据目录](/cafe-launcher/uninstall)中的 `settings.corrupt.json`，同名备份会以数字后缀保留。若文件能解析但版本不受支持或结构无效，启动器会保留原件并拒绝覆盖。可在关闭启动器后恢复一份有效备份。
+如果 `settings.json` 无法解析，启动器会先把它复制到数据目录的 `settings.json.bak`，再按默认设置启动；如果结构可解析但个别字段非法，启动器只重置这些字段。关闭启动器后，可以从 `settings.json.bak` 恢复一份内容完整的备份；新备份会覆盖较旧的副本。
 
 ## 如何彻底卸载？ <span id="how-do-i-remove-everything"></span> {#如何彻底卸载}
 
-程序、用户数据和游戏目录分别清理。先核对范围并备份，再按[卸载与数据](/cafe-launcher/uninstall)执行；删除用户数据还会移除其中的受管兼容环境。
+程序、用户数据和游戏目录需要分别清理。先核对范围并备份，再按[卸载与数据](/cafe-launcher/uninstall)执行；删除用户数据还会移除其中的受管兼容环境。
 
 ## 启动时提示语言资源缺失怎么办？ <span id="language-resources-are-missing-at-startup"></span> {#启动时提示语言资源缺失怎么办}
 
-如果启动失败，且日志提示语言资源缺失或无法加载，请从 [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) 重新下载完整发行包并重新安装或完整解压。不要只替换主程序，也不要删除发行包中的语言目录。无需删除用户数据或游戏文件；仍然失败时，按[反馈指南](/cafe-launcher/feedback)提供日志。
+如果启动失败，且日志提示语言资源缺失或无法加载，请从 [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) 重新下载完整发行包并重新安装或完整解压。不要只替换主程序，也不要删除发行包中的语言目录。用户数据和游戏文件无需删除；仍然失败时，按[反馈指南](/cafe-launcher/feedback)提供日志。
 
-## v1.1.0-beta.5 启动器无法启动（启动即崩溃） <span id="v1-1-0-beta-5-crashes-at-startup"></span> {#v1-1-0-beta-5-启动器无法启动-启动即崩溃}
+## v1.1.0-beta.5 启动即崩溃 <span id="v1-1-0-beta-5-crashes-at-startup"></span> {#v1-1-0-beta-5-启动器无法启动-启动即崩溃}
 
-这是历史版本问题：首批 beta.5 缺少 WindowFilePickerService 的具体注册，日志包含 `NoServiceRegistered, Cafe.Launcher.Avalonia.Services.WindowFilePickerService`；受影响构建的 CommitSha 为 `b33915d`。
+这是历史版本问题：首批 beta.5 缺少 `WindowFilePickerService` 的具体注册，日志包含 `NoServiceRegistered, Cafe.Launcher.Avalonia.Services.WindowFilePickerService`；受影响构建的 CommitSha 为 `b33915d`。
 
-该问题后来已修复。仍使用该构建时，从 [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) 下载较新完整发行包覆盖安装。独立的游戏目录与用户设置会保留。其他版本启动失败时，应按当前错误日志排查。
+该问题后来已修复。仍在使用该构建时，从 [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) 下载较新的完整发行包覆盖安装。独立的游戏目录与用户设置会保留。其他版本启动失败时，应按当前错误日志排查。
 
 ## 仍然无法解决 <span id="i-still-need-help"></span> {#仍然无法解决}
 

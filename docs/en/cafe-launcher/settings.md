@@ -21,18 +21,18 @@ Configure application preferences, main-window information, and launcher updates
 | Language | Automatic, English, Simplified Chinese, Traditional Chinese, Japanese | Interface language; Automatic follows the system |
 | Close behavior | Minimize to tray, Exit | What the window close button does |
 | After game launch | Keep window open, Minimize to tray, Exit launcher | Action after the game is successfully started |
-| Remember window position and size | On, Off | Restore window layout at startup |
+| Remember window position and size | On, Off | Restore the launcher window layout at startup |
 
-Closing the window and behavior after game launch are independent. Both default to minimizing to tray. Window position and size memory is off by default.
+Close behavior and after-game-launch behavior are independent. Both default to minimizing to tray. Window position and size memory is off by default.
 
 ### Display <span id="显示"></span> {#display}
 
 | Setting | Choices | Purpose |
 | --- | --- | --- |
 | Status panel | Hidden, Compact | Visibility and detail of the bottom status area |
-| Remote content cards | On, Off | Notices and banners; failed cards provide a Retry action |
+| Remote content cards | On, Off | Notices and banners; a failed card provides a Retry action in place |
 
-Compact status and remote content are enabled by default. Failed remote content can be retried on its card.
+Compact status and remote content are enabled by default. The status panel shows game session, launch verification, network, download source, and version; the session item is hidden when no game session exists.
 
 ### Updates <span id="更新"></span> {#updates}
 
@@ -61,19 +61,19 @@ See [Game operations](/en/cafe-launcher/operations) for repair and removal. Unin
 
 | Mode | Behavior | When to use it |
 | --- | --- | --- |
-| Local manifest | Check file existence and size against local `manifest.json` | Default and fastest option |
+| Local manifest | Check file existence and size against the local `manifest.json` | Default and fastest option |
 | Remote manifest | Fetch the remote manifest, then check existence and size | If the local manifest may be outdated or damaged |
-| None | Attempt to launch directly; status shows verification disabled | Temporarily isolate a verification problem |
+| None | Attempt to launch directly; the status panel shows verification disabled | Temporarily isolate a verification problem |
 
-Local manifest is the default. Both manifest modes check existence and size; use CRC64 repair for damaged contents. Verification allows launch when a remote manifest cannot be obtained; this is not evidence of full integrity.
+Local manifest is the default. Both manifest modes check only existence and size; use CRC64 repair for damaged contents. Verification allows launch when a remote manifest cannot be obtained; this is not evidence of full integrity.
 
 ### Compatibility runtime (Linux only) <span id="兼容运行环境-仅-linux"></span> {#compatibility-runtime-linux-only}
 
 | Setting | Purpose |
 | --- | --- |
-| Runtime | Auto, Windows (Native), UMU / Proton (Experimental), or Wine (Experimental) |
+| Runtime | How the Windows game client is launched: Auto, Windows (Native), UMU / Proton (Experimental), or Wine (Experimental); Linux options are experimental, and XIGNCODE3 anti-cheat has been tested on one specific setup (Arch + UMU 1.4.4 + UMU-Proton 10.0-4 + NTFS3) but not on others |
 | Runner path | Custom `umu-run` or `wine` executable; leave blank for automatic detection |
-| Prefix path | Choose a directory in settings or type it manually; leave blank for separate prefixes managed by the launcher for each runner |
+| Prefix path | Choose a directory in settings or type it manually; leave blank for separate prefixes managed by Cafe Launcher for each runner |
 | Proton path | Choose a directory in settings or type it manually; leave blank for UMU's automatic selection |
 | Installed Proton builds | Lists builds found in Steam and Flatpak Steam; suggestions only, never selected automatically; choosing one only fills the Proton path |
 | MangoHud | Off by default; enables the Vulkan / DXVK performance overlay for Wine / UMU launches on Linux; install MangoHud separately |
@@ -81,30 +81,30 @@ Local manifest is the default. Both manifest modes check existence and size; use
 
 Runtime selection defaults to Auto. Changing the runner or runner path starts a new background detection; stale results never overwrite the latest configuration. Install the compatibility layer separately. Leaving Prefix blank uses separate launcher-managed directories per runner. Before launch, the launcher checks writability, mount execution permissions, symlink support, and related conditions and offers guidance on failure.
 
-Historical hardware testing includes Arch Linux + UMU 1.4.4 + UMU-Proton 10.0-4 with game files on NTFS3. This is one tested combination, not a guarantee for other setups or later anti-cheat versions.
+Historical hardware testing includes Arch Linux + UMU 1.4.4 + UMU-Proton 10.0-4 with game files on NTFS3. That combination was tested; other setups and later anti-cheat versions are not guaranteed.
 
-MangoHud is off by default and requires a separately installed Vulkan layer. It affects Linux Wine / UMU game child processes for Vulkan / DXVK; no automatic installation or OpenGL injection is provided.
+MangoHud is off by default and requires a separately installed Vulkan layer. It affects only Linux Wine / UMU game child processes for Vulkan / DXVK; no automatic installation or OpenGL injection is provided.
 
 ## Download and Network <span id="下载与网络"></span> {#download-and-network}
 
 | Setting | Choices | Purpose |
 | --- | --- | --- |
-| Proxy | Auto-detect, Direct, System proxy | Proxy for game downloads, update checks, remote images, and other launcher requests |
+| Proxy | Automatic system proxy, Direct connection (no proxy), System proxy (prefer manual settings) | Proxy for game downloads, update checks, remote images, and other launcher requests |
 | Enable HTTP/2 | On, Off | Prefer HTTP/2 for new requests, falling back to HTTP/1.1 |
 | Download source | Official, Cafe | Server used for game patch files |
 | Download speed limit | Unlimited, 1, 5, 10, 25, 50 MB/s | Limit download bandwidth |
 
-Defaults are automatic proxy detection, HTTP/2 enabled, and unlimited speed. Chinese system languages initially choose Cafe; other languages choose Official.
+Defaults are automatic system proxy, HTTP/2 enabled, and unlimited speed. Chinese system languages initially choose Cafe; other languages choose Official.
 
 | Proxy mode | Behavior |
 | --- | --- |
 | Automatic system proxy | Runtime system proxy detection |
 | Direct connection | Explicitly bypass every proxy |
-| System proxy (configured first) | Prefer an explicit system proxy, otherwise automatic detection; Linux reads GNOME settings |
+| System proxy (prefer manual settings) | Prefer an explicit system proxy, otherwise automatic detection; Linux reads GNOME settings |
 
-Saved proxy and HTTP/2 preferences apply when later network clients are acquired. Manual update checks also use saved values. Repair when prompted after switching sources to match the new manifest.
+Saved proxy and HTTP/2 preferences apply when later network clients are acquired. Manual update checks also use saved values. Repair when prompted after switching sources so files match the new manifest.
 
-With Clash / mihomo Fake-IP, direct DNS results in IPv4 `198.18.0.0/15` or IPv6 `fc00::/7` are not rejected solely for being in those ranges. If connection still fails, try automatic proxy detection or review the proxy's TUN / Fake-IP settings.
+With Clash / mihomo Fake-IP, direct DNS results in IPv4 `198.18.0.0/15` or IPv6 `fc00::/7` are not rejected solely for being in those ranges. If a connection still fails, try automatic system proxy or review the proxy's TUN / Fake-IP settings.
 
 ## Appearance <span id="外观"></span> {#appearance}
 
@@ -114,8 +114,8 @@ Groups follow Theme and motion → Background → Theme colors. Changes preview 
 
 | Setting | Choices | Purpose |
 | --- | --- | --- |
-| Theme | System, Light, Dark | Follow the system or select a fixed appearance |
-| Motion | Follow system, Full motion, Reduced motion | Animations, automatic banner rotation, and video background playback; reduced motion shows the video's first frame as a still; moved here from General |
+| Theme | Follow system, Light, Dark | Follow the system or select a fixed appearance |
+| Motion | Follow system, Full motion, Reduced motion | Interface animation, automatic banner rotation, and video background playback; reduced motion shows the video's first frame as a still |
 
 Theme and motion follow system preferences by default. Full motion honors your explicit in-app selection. Reduced motion stops spatial transitions, automatic banner rotation, and video playback; the video background pauses on its first frame as a still.
 
@@ -124,15 +124,15 @@ Theme and motion follow system preferences by default. Full motion honors your e
 | Setting | Choices | Purpose |
 | --- | --- | --- |
 | Background | Bundled, Remote, Custom | Background source; Custom supports images and local video |
-| Current Background | Source name, file path, and thumbnail | Bundled and Remote show source names; hover for the remote URL, or see the selected custom file's path |
-| Custom background | Choose Image or Video, Choose folder, Clear | Shown for Custom backgrounds; folders select a supported file at random on refresh without scanning subfolders |
+| Current background | Source name, file path, and thumbnail | Bundled and Remote show source names; hover for the remote URL, or see the selected custom file's path |
+| Custom background | Choose Image or Video, Choose folder, Clear | Shown for Custom backgrounds; a folder selects a supported file at random on refresh without scanning subfolders |
 | Wallpaper fit | Fill, Fit, Cover | How the image or video fits the window |
 | Background fill color | Custom color | Shown only in Fit mode, to fill the area around the background |
 | Video background volume | 0–100%, default 0 | Shown for videos; Mute retains the selected volume and unmuting restores it |
 
-The bundled background is the default. Image formats: .png, .jpg, .jpeg, .bmp, .webp. Video formats: .mp4, .mkv, .webm. Folder selection randomly chooses a supported file at that level only. Volume, mute, fit, and window-size changes do not choose another file.
+The bundled background is the default, and wallpaper fit defaults to Cover. Image formats: .png, .jpg, .jpeg, .bmp, .webp. Video formats: .mp4, .mkv, .webm. Folder selection randomly chooses a supported file at that level only. Volume, mute, fit, and window-size changes do not choose another file.
 
-Video backgrounds are supported on Windows x64, Linux x64, and macOS Apple Silicon. Portable packages include the runtime; Linux system packages install it through the package manager. Playback failures show the bundled static fallback and a notice. The static background remains until the first frame is ready. Playback pauses while minimized or hidden to tray and resumes when visible; reduced motion pauses playback and shows the first frame as a still. Volume defaults to 0; mute defaults to off. You can adjust retained volume while muted.
+Video backgrounds are supported on Windows x64, Linux x64, and macOS Apple Silicon. Portable packages include the runtime; Linux system packages install it through the package manager. Playback failures show the bundled static fallback and a notice. The static background remains until the first frame is ready. Playback pauses while minimized, hidden to tray, or while the window is not focused, and resumes when visible or active again; reduced motion pauses playback and shows the first frame as a still. Volume defaults to 0; mute defaults to off. You can adjust retained volume while muted.
 
 Thumbnails prefer embedded MP4 cover art, otherwise the first frame, with a video marker. Colors use the original cover or frame and do not change during playback. Media stays local and is not uploaded. See About for bundled artwork attribution.
 
@@ -154,7 +154,7 @@ Collapsed by default; expand to adjust:
 | --- | --- | --- |
 | Extraction algorithm | M3 Celebi + Score, Wu, Wsmeans, Octree (Legacy) | Shown for wallpaper-derived accents only |
 | Color variant | TonalSpot, Vibrant, Expressive, Content, Fidelity, Neutral, Rainbow, Monochrome | Style of the generated M3 scheme |
-| Neutral colors | Default, Follow accent | Default neutrals or neutrals generated from the accent |
+| Neutral colors | Default, Follow theme color | Default neutrals or neutrals generated from the current accent |
 
 Defaults are M3 Celebi + Score, TonalSpot, and default neutrals. Expanding or collapsing changes only the session's interface state, not settings.
 
@@ -173,7 +173,15 @@ Release builds default to Information. Temporarily increase to Debug or Verbose 
 
 The [log viewer](/en/cafe-launcher/operations#log-viewer) filters only loaded records. [Export logs](/en/cafe-launcher/feedback#export-logs) creates a local ZIP for a selected time range without uploading. Open Data Directory identifies the actual storage location.
 
-View and export logs can overlay Settings without discarding the draft. Exporting from the viewer opens another layer; Esc returns to the viewer and then to the original Settings entry. If settings have changes, closing Settings still asks whether to discard them.
+View and export logs can overlay Settings without discarding the draft. Exporting from the viewer opens another layer; Esc returns to the viewer and then to the original Settings entry. If settings still have changes, closing Settings still asks whether to discard them.
+
+### Network compatibility <span id="网络兼容"></span> {#network-compatibility}
+
+| Setting | Choices | Purpose |
+| --- | --- | --- |
+| Allow local or private network addresses | On, Off | Off by default; when on, only the "resolved address must be public" check is skipped, for trusted local services such as hosts-based GitHub accelerators |
+
+This option does not relax scheme, port, user-information, or literal-address restrictions. Use it only when you understand the risk; see the [privacy policy (Chinese)](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md).
 
 ### Reset settings <span id="重置设置"></span> {#reset-settings}
 
@@ -186,6 +194,6 @@ Export required diagnostic records first if investigating a problem. Reset does 
 
 Shows the application version, commit, build configuration, .NET, Avalonia, and platform. It provides launcher update checks, website and help links, source and release repositories, feedback, privacy information, wallpaper attribution, and the disclaimer.
 
-Manual checks use the saved channel and proxy. Windows follows: read release notes → Download → verify against the same release's SHA256SUMS → Restart to Update. A separate helper applies the installer or portable package.
+Manual checks use the saved update channel and proxy. Windows follows: read release notes → Download → verify against the same release's `SHA256SUMS` → Restart to Update. A separate helper applies the installer or portable package.
 
 If a verifiable package, checksum, or updater is missing, the dialog explains why and offers Open Release Page. macOS and Linux always use that action for manual installation. Release notes support remote images and links; failed images do not block text or update actions.

@@ -4,7 +4,7 @@ Find the symptom below. If it persists, retain the exact error and occurrence ti
 
 ## Which package should I download? <span id="应该下载哪个文件"></span> {#which-package-should-i-download}
 
-Most Windows users can use the installer; choose win-x64.zip for portable use. Apple Silicon uses osx-arm64.zip. Linux packages depend on your distribution. See the [package table](/en/cafe-launcher/installation#_2-download-the-right-package).
+Most Windows users can use the installer; choose `win-x64.zip` for portable use. Apple Silicon uses `osx-arm64.zip`. Linux packages depend on your distribution. See the [package table](/en/cafe-launcher/installation#_2-download-the-right-package).
 
 ## Windows warns about an unknown publisher or SmartScreen / Smart App Control blocks the app <span id="windows-提示未知发布者或被-smartscreen-阻止"></span> {#windows-warns-unknown-publisher-or-blocks-the-app}
 
@@ -22,19 +22,19 @@ Restarting can recover a matching task. Explicitly selecting Stop discards its r
 
 ## Downloads fail, verification fails, or retries keep repeating <span id="下载失败、校验失败或反复重试"></span> {#downloads-fail-verification-fails-or-retries-keep-repeating}
 
-Close the game, confirm directory writability and free space, and check security software for blocked .tmp or game writes. Try another download source and repair if appropriate.
+Close the game, confirm directory writability and free space, and check security software for blocked `.tmp` or game writes. Try another download source and repair if appropriate.
 
-If still failing, record the filename and exact error, increase and save the log level, reproduce, then export. Do not delete unknown temporary files during operations; let the launcher stop and finish cleanup first.
+If it still fails, record the filename and exact error, increase and save the log level, reproduce, then export. Do not delete unknown temporary files during operations; let the launcher stop and finish cleanup first.
 
 ## The launcher says the game is running <span id="启动器提示-游戏正在运行"></span> {#the-launcher-says-the-game-is-running}
 
-Close the game and retry. If its window has disappeared, check Task Manager for BlueArchive.exe or xldr_BlueArchiveOnline_JP_loader_x64.exe.
+Close the game and retry. If its window has disappeared, check Task Manager for `BlueArchive.exe` or `xldr_BlueArchiveOnline_JP_loader_x64.exe`.
 
 Linux identifies launcher-owned games and external processes mapped to the installation. An inconclusive or timed-out scan also blocks writes. Confirm the game has ended; export logs if detection remains incorrect.
 
 ## Launch verification reports missing files or size mismatches <span id="启动时提示文件缺失或大小不一致"></span> {#launch-verification-reports-missing-files-or-size-mismatches}
 
-Run Repair under Settings → Game. Remote manifest changes the checking reference without repairing files. None can temporarily help isolate verification problems but does not establish file integrity.
+Run Repair under Settings → Game. Switching to the remote manifest only changes the checking reference; it does not repair files. None can temporarily isolate verification problems but does not establish file integrity.
 
 ## How do Official and Cafe sources differ? <span id="官方下载源与-cafe-下载源有什么区别"></span> {#how-do-official-and-cafe-sources-differ}
 
@@ -57,7 +57,7 @@ Motion is under Settings → Appearance → Theme and motion. Extraction algorit
 ## Video background does not play or has no sound <span id="视频背景不播放或没有声音"></span> {#video-background-does-not-play-or-has-no-sound}
 
 1. Windows x64, the Linux portable build, and the macOS portable build include the player; Linux system packages install it through the package manager. A missing or incompatible player falls back to the static background.
-2. Choose Settings → Appearance → Background → Custom and a local .mp4, .mkv, or .webm.
+2. Choose Settings → Appearance → Background → Custom and a local `.mp4`, `.mkv`, or `.webm`.
 3. Restore a visible window and check whether reduced motion or system animation preferences paused playback; reduced motion shows only the first frame as a still.
 4. Volume defaults to 0. Raise it and unmute; adjustments while muted change retained volume only.
 5. On failure, review the notice and logs, select a playable file, and ensure the complete package's video runtime is present. Linux audio also requires a working system audio service and ALSA configuration.
@@ -68,7 +68,7 @@ Colors use cover art or the first frame and stay stable during playback. Failure
 
 Checks run at startup by default, or manually under Settings → About, using the saved update channel.
 
-Windows installed and portable builds show release notes, download, verify against the same release's SHA256SUMS, then Restart to Update. Missing checksums, packages, or updater lead to an explained Open Release Page fallback. macOS and Linux require manual download and installation.
+Windows installed and portable builds show release notes, download, verify against the same release's `SHA256SUMS`, then Restart to Update. Missing checksums, packages, or updater lead to an explained Open Release Page fallback. macOS and Linux require manual download and installation.
 
 Check failures do not block use. Beta includes prereleases; stable offers stable releases only.
 
@@ -82,11 +82,11 @@ Currently no. The Apple Silicon build installs, updates, and repairs files but d
 
 ## How do I view or export logs? <span id="如何查看或导出日志"></span> {#how-do-i-view-or-export-logs}
 
-Under Settings → Advanced, View Log browses loaded records, Export Logs creates a ZIP for a time range, and Open Data Directory locates originals. Exports stay local; review paths and UIDs before sharing. See [Export logs](/en/cafe-launcher/feedback#export-logs).
+Under Settings → Advanced, View Log browses loaded records, Export Logs creates a ZIP for a time range, and Open Data Directory locates the originals. Exports stay local; review paths and UIDs before sharing. See [Export logs](/en/cafe-launcher/feedback#export-logs).
 
 ## How do I recover damaged settings? <span id="recover-damaged-settings"></span> {#recover-damaged-settings}
 
-If `settings.json` cannot be parsed, the launcher uses default settings. Before the next write, it backs up the original as `settings.corrupt.json` in the [launcher data directory](/en/cafe-launcher/uninstall); existing backups get numeric suffixes. If the file parses but has an unsupported version or invalid structure, the launcher keeps it and refuses to overwrite. You can restore a valid backup after closing the launcher.
+If `settings.json` cannot be parsed, the launcher first copies it to `settings.json.bak` in the data directory, then starts with default settings. If the structure is readable but individual fields are invalid, only those fields are reset. After closing the launcher, you can restore a complete backup from `settings.json.bak`; a newer recovery copy replaces older ones.
 
 ## How do I remove everything? <span id="如何彻底卸载"></span> {#how-do-i-remove-everything}
 
@@ -98,7 +98,7 @@ If startup fails and the log reports missing or unloadable language resources, d
 
 ## v1.1.0-beta.5 crashes at startup <span id="v1-1-0-beta-5-启动器无法启动-启动即崩溃"></span> {#v1-1-0-beta-5-crashes-at-startup}
 
-This is a historical issue: the initial beta.5 build lacked a concrete WindowFilePickerService registration. Logs contain `NoServiceRegistered, Cafe.Launcher.Avalonia.Services.WindowFilePickerService`; the affected CommitSha was `b33915d`.
+This is a historical issue: the initial beta.5 build lacked a concrete `WindowFilePickerService` registration. Logs contain `NoServiceRegistered, Cafe.Launcher.Avalonia.Services.WindowFilePickerService`; the affected CommitSha was `b33915d`.
 
 It was subsequently fixed. Replace that build with a newer complete package from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases). Separate game files and user settings are preserved. For startup failures in other builds, investigate the actual current error.
 

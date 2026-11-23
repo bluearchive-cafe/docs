@@ -8,14 +8,14 @@ Only one install, update, repair, or uninstall can run at a time. Pausing still 
 
 1. Select **Install Game** or **Update Game**. A first install opens a preparation dialog to confirm the installation path, download size and required space, and whether to create a desktop shortcut.
 2. The launcher fetches the manifest and plans transfers.
-3. Wait for downloads. Files are written to .tmp files first and resumed when supported.
+3. Wait for downloads. Files are written to `.tmp` files first and resumed when supported.
 4. After CRC64 verification, the launcher updates the local manifest and game configuration.
 
 Cancelling the first-install preparation dialog starts no download and saves no newly selected path or shortcut. To detect an existing installation, use Settings → Game → **Select Game Directory**.
 
 ![Download progress](../../assets/screenshots/download-progress.webp)
 
-The progress area shows percentage, speed, sizes, and remaining time; the status area identifies the source.
+The task progress card shows the current stage, percentage, transferred/total size, and speed; check and verification stages show processed/total files. The card does not show remaining time. While not paused or stopped, 30 seconds without real progress shows a notice that no progress has been detected; it clears when progress resumes.
 
 | Action | Result |
 | --- | --- |
@@ -27,7 +27,7 @@ The progress area shows percentage, speed, sizes, and remaining time; the status
 
 **Close and Stop** counts as an explicit stop. Recovery requires matching game version, manifest, directory, and download source; old tasks are not applied to a different installation.
 
-Disk checks credit resumable .tmp bytes in the current plan; final verification is still required. Waiting for a response or receiving no data for 60 seconds triggers network retry. A large file that keeps receiving data has no fixed total transfer deadline.
+Disk checks credit resumable `.tmp` bytes in the current plan; final verification is still required. Waiting for a response or receiving no data for 60 seconds triggers a network retry. A large file that keeps receiving data has no fixed total transfer deadline.
 
 ## Repair <span id="修复"></span> {#repair}
 
@@ -51,7 +51,7 @@ Select **Start Game** to run the configured verification and launch the entry in
 | Game exited | Session ended; an attributable exit code is shown when available |
 | Launch failure | No successful running state; the main window is restored with an error |
 
-The status row is hidden without a session. Normal exit updates the text without another notification. Wine / Proton may not provide an attributable exit code; an early runner exit or damaged environment can cause launch failure.
+Without a session, the status panel hides the session item, and a normal exit updates the text without another notification. Wine / Proton may not provide an attributable exit code; an early runner exit or damaged environment can cause launch failure.
 
 Missing or mismatched files lead to a repair prompt:
 
@@ -69,7 +69,7 @@ When ready, use the menu control beside **Start Game**. The main part still laun
 | Add Desktop Shortcut | Create a game entry: Windows `.lnk` or Linux `.desktop`; macOS cannot launch the game, so it is not offered |
 | Open Game Directory | Open the current folder |
 | Repair | Check CRC64 integrity and restore files |
-| Uninstall | Remove the whole game directory after confirmation |
+| Uninstall | Remove the whole game directory after confirming its scope |
 
 The Windows shortcut points at the distribution's own `run.bat`, so double-clicking matches a direct game start. The Linux shortcut goes through the launcher's `--launch-game` flow; AppImage users must keep the image file instead of deleting it.
 
@@ -100,7 +100,7 @@ The log viewer can overlay Settings; Export Logs inside it opens another layer, 
 
 ## System tray <span id="系统托盘"></span> {#system-tray}
 
-With minimize-to-tray close behavior, the close button hides the window and keeps the process running. The tray can show the main window, start the game, open Settings, or exit completely.
+With minimize-to-tray close behavior, the close button hides the window and keeps the process running. The tray menu can show the main window, start the game, open Settings, or exit completely.
 
 ![Tray menu](../../assets/screenshots/system-tray.webp)
 

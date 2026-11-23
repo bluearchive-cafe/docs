@@ -4,10 +4,10 @@ Describe the action, actual result, and occurrence time, with reproducible steps
 
 ## Before reporting <span id="提交前"></span> {#before-reporting}
 
-1. Check version, commit, and available updates under Settings → About.
+1. Check the version and commit, and look for updates, under Settings → About.
 2. Search the [FAQ](/en/cafe-launcher/faq) and existing Issues.
 3. Record the time and exact error. Retry when safe and state how often it happens.
-4. For downloads, record source, proxy, and disk. For Linux, include distribution, runner, Proton, and MangoHud state.
+4. For downloads, record the source, proxy, and disk. For Linux, include the distribution, runner, Proton, and MangoHud state.
 5. For video backgrounds, include format, volume, mute, motion, and window visibility.
 
 ## What to include <span id="一份有效的反馈应包含"></span> {#what-to-include}
@@ -43,7 +43,7 @@ You can also open Export Logs from the log viewer. Cancel or press Esc to return
 
 ![Diagnostics export example, Chinese interface](../../assets/screenshots/log-export.webp)
 
-The ZIP contains current/rotated logs and system-info.json, plus recent runner output, prefix precheck, and metadata when present. Linux also samples related processes; system information may include desktop session, graphics capabilities, and Proton builds. Nothing is uploaded automatically. Screenshots may be from older versions.
+The ZIP contains current/rotated logs and `system-info.json`, plus recent runner output, prefix precheck, and metadata when present. Linux also samples related processes; system information may include the desktop session, graphics capabilities, and Proton builds. Nothing is uploaded automatically. Screenshots may be from older versions.
 
 > [!WARNING]
 > Logs may contain paths or UIDs. User data additionally includes settings, download recovery records, and notice state; select it only as needed and review it. Never publicly share Cookies, passwords, or access tokens.

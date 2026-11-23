@@ -1,18 +1,18 @@
 # Uninstall and Data <span id="卸载与数据"></span> {#uninstall-and-data}
 
-Application files, user data, and the game directory are separate. Decide which part to remove before choosing the steps.
+Application files, user data, and the game directory are stored separately. Decide which part to remove before choosing the steps.
 
 ## Uninstall the launcher <span id="卸载启动器"></span> {#uninstall-the-launcher}
 
-Removing the application preserves separate game files. User data handling depends on the package below.
+Removing the application preserves separate game files; whether user data stays depends on the package.
 
 ### Windows installer <span id="windows-安装版"></span> {#windows-installer}
 
-Uninstall through Windows Settings → Apps or the Start menu. Interactive removal optionally deletes current-user data, unchecked by default. Silent uninstall preserves user data.
+Uninstall through Windows Settings → Apps or the Start menu. Interactive removal can delete current-user data, unchecked by default. Silent uninstall preserves user data.
 
 ### Windows portable build <span id="windows-便携版"></span> {#windows-portable-build}
 
-Exit, then delete the whole extracted application directory. There is no separate registry configuration; settings and logs remain in the system user data directory.
+Exit the launcher, then delete the whole extracted application directory. There is no separate registry configuration; settings and logs remain in the system user data directory.
 
 ### macOS and Linux <span id="macos-与-linux"></span> {#macos-and-linux}
 
@@ -28,15 +28,17 @@ Delete the bundle, AppImage, or extracted directory. Use the package manager for
 
 Use Settings → Advanced → Open Data Directory to confirm the path. Settings, logs, caches, recovery records, and managed compatibility environments share it.
 
-Linux upgrades attempt to migrate the old Cafe Launcher directory in the same data home. Existing destination entries and failed moves leave old files in place. Inspect the old directory before deleting it.
+Linux upgrades attempt to migrate the old `Cafe Launcher` directory in the same data home. Existing destination entries and failed moves leave old files in place. Inspect the old directory before deleting it.
 
 ## Data files <span id="数据文件"></span> {#data-files}
 
 | File or directory | Purpose | Can it be deleted? |
 | --- | --- | --- |
 | `settings.json` | Language, theme, networking, paths, and other settings | Yes; defaults are restored on next launch |
+| `settings.json.bak` | Copy of the original kept when `settings.json` cannot be read | Yes; you lose the reference for restoring settings |
 | `download_state.json` | Resumable download task state | Yes; saved resume progress is lost |
 | `unified.log`, `unified_*.log` | Current and rotated diagnostic logs | Yes; diagnostic history is lost |
+| `update-apply.log` | Log from the most recent launcher update-helper run | Yes; update troubleshooting history is lost |
 | `shown_notices.json` | Notices already displayed | Yes; some notices may appear again |
 | `image-cache/` | Remote backgrounds, banners, release-note images, and other cached images | Yes; downloaded again when needed |
 | `CrashReports/` | Local crash snapshots | Yes; crash diagnostics are lost |
@@ -50,7 +52,7 @@ Linux upgrades attempt to migrate the old Cafe Launcher directory in the same da
 
 ## Game directory <span id="游戏目录"></span> {#game-directory}
 
-Normally YostarGames/BlueArchive_JP under the selected base directory. manifest.json records the manifest; game-launcher-config.json records version and launch target. Other files belong to the game and its resources. Avoid simultaneous operations with the official launcher and do not move the directory during download, repair, or removal.
+Normally `YostarGames/BlueArchive_JP` under the selected base directory. `manifest.json` records the manifest; `game-launcher-config.json` records the version and launch target. Other files belong to the game and its resources. Avoid simultaneous operations with the official launcher, and do not move the directory during download, repair, or removal.
 
 ## Uninstall the game <span id="卸载游戏"></span> {#uninstall-the-game}
 

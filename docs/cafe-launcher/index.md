@@ -1,11 +1,11 @@
 # Cafe Launcher
 
-Cafe Launcher 帮助你安装和维护蔚蓝档案日服。主窗口显示安装、版本、公告和运行状态；已有官方安装时可以直接复用同一游戏目录。
+Cafe Launcher 是蔚蓝咖啡厅社区维护的 Blue Archive 日服第三方桌面启动器。主窗口集中显示安装状态、游戏版本、公告和运行状态；已有官方安装时可以直接复用同一游戏目录，也可以从零安装。
 
 [下载发行包](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) · [安装与首次使用](/cafe-launcher/installation) · [遇到问题](/cafe-launcher/faq)
 
 > [!IMPORTANT]
-> 本项目由社区维护，与 Nexon、Nexon Games、Yostar 及 Blue Archive 官方无隶属或合作关系。启动器不修改游戏进程，不向游戏注入代码。
+> 本项目由社区维护，与 Nexon、Nexon Games、Yostar 及 Blue Archive 官方无隶属或合作关系。启动器不修改游戏进程，也不向游戏注入代码。使用前请阅读[用户协议](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/TERMS.md)与[隐私政策](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md)。
 
 ![Cafe Launcher 主界面](../assets/screenshots/main-window.webp)
 
@@ -33,7 +33,7 @@ Cafe Launcher 帮助你安装和维护蔚蓝档案日服。主窗口显示安装
 
 ### 下载与网络 <span id="downloads-and-networking"></span> {#下载与网络}
 
-提供官方下载源与 Cafe 下载源、最多 10 个并发传输、限速、暂停与继续。正常退出会保留可恢复的下载任务；主动停止会放弃任务记录。代理与速度选项见[下载与网络设置](/cafe-launcher/settings#下载与网络)。
+提供官方下载源与 Cafe 下载源、最多 10 个并发传输、限速、暂停与继续。正常退出会保留可恢复的下载任务；主动停止会放弃该任务的恢复记录。代理与速度选项见[下载与网络设置](/cafe-launcher/settings#下载与网络)。
 
 ### 桌面体验 <span id="desktop-experience"></span> {#桌面体验}
 
@@ -43,7 +43,7 @@ Cafe Launcher 帮助你安装和维护蔚蓝档案日服。主窗口显示安装
 
 ### 汉化资源 <span id="chinese-localization-resources"></span> {#汉化资源}
 
-Cafe 下载源提供游戏文本、主线中配、图像视频三类汉化资源。使用八位大写字母组成的汉化 UID 在[资源面板](/cafe-launcher/resource-panel)单独开关；它与游戏内的数字 UID 不同。
+Cafe 下载源提供游戏文本、主线中配、图像视频三类汉化资源。使用八位大写字母组成的汉化 UID 在[资源面板](/cafe-launcher/resource-panel)单独开关；它与游戏内的数字账号 UID 不同。
 
 ## 平台状态 <span id="platform-status"></span> {#平台状态}
 
@@ -53,11 +53,12 @@ Cafe 下载源提供游戏文本、主线中配、图像视频三类汉化资源
 | macOS | Apple Silicon | 实验性，可安装、更新和修复，暂不支持启动游戏 |
 | Linux | x64 | 实验性，通过自行安装的 UMU / Proton 或 Wine 启动游戏 |
 
-Windows x64 版以 Native AOT 发布，无需另行安装 .NET；macOS 与 Linux 发行包自带 .NET Runtime。Linux 反作弊兼容性取决于运行器、Proton、驱动和游戏版本；历史实机验证不代表所有组合均可运行。准备方法见[兼容运行环境](/cafe-launcher/settings#兼容运行环境-仅-linux)。
+Windows x64 版主程序与更新助手以 Native AOT 发布，无需另行安装 .NET；macOS 与 Linux 发行包自带 .NET Runtime。Linux 反作弊兼容性取决于运行器、Proton、驱动和游戏版本；历史实机验证不代表所有组合均可运行。准备方法见[兼容运行环境](/cafe-launcher/settings#兼容运行环境-仅-linux)。
 
 ## 项目链接 <span id="project-links"></span> {#项目链接}
 
 - [源码与 Issues](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia)
 - [发行包与版本说明](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases)
+- [用户协议](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/TERMS.md)
 - [隐私政策](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md)
 - [第三方许可](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/THIRD-PARTY-NOTICES.md)
