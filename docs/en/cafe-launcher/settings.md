@@ -23,7 +23,7 @@ Configure application preferences, main-window information, and launcher updates
 | After game launch | Keep window open, Minimize to tray, Exit launcher | Action after the game is successfully started |
 | Remember window position and size | On, Off | Restore the launcher window layout at startup |
 
-Close behavior and after-game-launch behavior are independent. Both default to minimizing to tray. Window position and size memory is off by default.
+Close behavior and after-game-launch behavior are independent. Both default to minimizing to tray. When **After game launch** is set to **Minimize to tray**, the main window is automatically restored after the game exits. Window position and size memory is off by default.
 
 ### Display <span id="显示"></span> {#display}
 
@@ -194,6 +194,6 @@ Export required diagnostic records first if investigating a problem. Reset does 
 
 Shows the application version, commit, build configuration, .NET, Avalonia, and platform. It provides launcher update checks, website and help links, source and release repositories, feedback, privacy information, wallpaper attribution, and the disclaimer.
 
-Manual checks use the saved update channel and proxy. Windows follows: read release notes → Download → verify against the same release's `SHA256SUMS` → Restart to Update. A separate helper applies the installer or portable package.
+Manual checks use the saved update channel and proxy. Windows and Linux x64 (AppImage, DEB, RPM, Arch) follow: read release notes → Download → verify against the same release's `SHA256SUMS` → Restart to Update. Windows and Linux AppImage apply the update through a separate updater helper after the launcher exits; Linux DEB, RPM (Fedora-based DNF), and Arch packages invoke the corresponding package manager with `sudo` in an interactive terminal, and the launcher never reads or stores your password.
 
-If a verifiable package, checksum, or updater is missing, the dialog explains why and offers Open Release Page. macOS and Linux always use that action for manual installation. Release notes support remote images and links; failed images do not block text or update actions.
+If a verifiable package, checksum, or required update tool (the updater helper, or the Linux package manager, terminal, and `sudo`) is missing, the dialog explains why and offers Open Release Page. macOS and Linux `tar.gz` always use that action for manual installation. Release notes support remote images and links; failed images do not block text or update actions.

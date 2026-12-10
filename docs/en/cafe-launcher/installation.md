@@ -10,7 +10,7 @@ Follow these five steps to prepare the launcher and detect or install the game. 
 | macOS Apple Silicon | .app ZIP |
 | Linux x64 | DEB, RPM, Arch package, AppImage, tar.gz |
 
-The Windows x64 launcher and updater are published as Native AOT and need no separate .NET installation; macOS and Linux packages include the .NET Runtime. Before installing, confirm that the game directory is writable, disk space is sufficient, and your network can reach the selected download source.
+The Windows x64 launcher and updater are published as Native AOT and need no separate .NET installation; macOS and Linux packages include the .NET Runtime (Linux AppImage also bundles a Native AOT updater helper). Before installing, confirm that the game directory is writable, disk space is sufficient, and your network can reach the selected download source.
 
 > [!WARNING]
 > macOS and Linux builds are experimental. macOS cannot launch the game. Linux requires separately installed UMU / Proton or Wine, and anti-cheat compatibility is not guaranteed for your setup.
@@ -87,6 +87,8 @@ It can install, update, and repair game files; launching the Windows game is cur
 
 System packages provide the `cafe-launcher` command. The bundled portable Linux player requires glibc 2.35 and a libstdc++ providing `GLIBCXX_3.4.29`; on older systems it can fall back to a compatible system libmpv, or otherwise to the static background. If no window appears, launch from a terminal and install the missing graphics, font, or other system libraries reported there.
 
+Linux x64 AppImage, DEB, RPM (Fedora-based DNF), and Arch packages support `SHA256SUMS`-verified in-app updates: AppImage replaces the current image in place via its bundled updater helper, while system packages invoke the corresponding package manager with `sudo` in an interactive terminal; `tar.gz` requires manual updates from the release page.
+
 Packages do not install Wine, UMU, or Proton. Prepare a [compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only) before launching the game. Linux packages and AppImage start by suggesting `YostarGames/BlueArchive_JP` under your home directory for game files.
 
 ## 4. Complete first-time setup <span id="_4-完成首次设置"></span> {#_4-complete-first-time-setup}
@@ -109,9 +111,9 @@ After accepting the agreement, you can choose **Skip Setup** or press Esc; the l
 
 ## 5. Detect or install the game <span id="_5-识别或安装游戏"></span> {#_5-detect-or-install-the-game}
 
-For existing files, select the `BlueArchive_JP` directory in the wizard's game installation path step, or use **Select Game Directory** later. The launcher reads `manifest.json` and `game-launcher-config.json` and detects valid installations without downloading the whole game again. Incomplete files are filled in against the selected manifest.
+For existing files, select the `BlueArchive_JP` directory in the wizard's game installation path step, choose **Locate installed game** in the first-install preparation dialog, or configure it later under **Settings → Game**. The launcher reads `manifest.json` and `game-launcher-config.json` and detects valid installations without downloading the whole game again. Incomplete files are filled in against the selected manifest.
 
-For a new installation, select **Install Game** and wait for download and verification. Pause and resume are available during transfer.
+For a new installation, select **Install Game**, verify, type, or paste the installation path in the preparation dialog, and wait for download and verification. Pause and resume are available during transfer.
 
 ![Game download progress](../../assets/screenshots/download-progress.webp)
 

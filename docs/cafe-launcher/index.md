@@ -29,7 +29,7 @@ Cafe Launcher 是蔚蓝咖啡厅社区维护的 Blue Archive 日服第三方桌�
 
 ### 游戏管理 <span id="game-management"></span> {#游戏管理}
 
-安装、增量更新、修复、启动和卸载集中在主窗口。启动校验检查文件存在性与大小，修复使用 CRC64 检查文件内容。卸载游戏默认删除整个游戏目录，确认前会说明范围和路径。
+安装、增量更新、修复、启动、终止游戏和卸载集中在主窗口。启动校验检查文件存在性与大小，修复使用 CRC64 检查文件内容。卸载游戏默认删除整个游戏目录，确认前会说明范围和路径。
 
 ### 下载与网络 <span id="downloads-and-networking"></span> {#下载与网络}
 
@@ -39,7 +39,7 @@ Cafe Launcher 是蔚蓝咖啡厅社区维护的 Blue Archive 日服第三方桌�
 
 支持 English、简体中文、繁體中文和日本語，系统/浅色/深色主题、背景取色、自定义图片，以及本地视频背景。外观修改即时预览，可以保存或放弃。
 
-提供系统托盘、本地日志查看与 ZIP 导出。Windows 可在应用内下载并校验启动器更新；macOS 和 Linux 从发布页手动安装。
+提供系统托盘、本地日志查看与 ZIP 导出。Windows 与 Linux x64（AppImage、DEB、RPM、Arch）可在应用内下载并校验启动器更新；macOS 和 Linux `tar.gz` 从发布页手动安装。
 
 ### 汉化资源 <span id="chinese-localization-resources"></span> {#汉化资源}
 
@@ -51,9 +51,9 @@ Cafe 下载源提供游戏文本、主线中配、图像视频三类汉化资源
 | --- | --- | --- |
 | Windows 10 1809+ / Windows 11 | x64 | 正式支持，含游戏启动、视频背景与应用内更新 |
 | macOS | Apple Silicon | 实验性，可安装、更新和修复，暂不支持启动游戏 |
-| Linux | x64 | 实验性，通过自行安装的 UMU / Proton 或 Wine 启动游戏 |
+| Linux | x64 | 实验性，通过自行安装的 UMU / Proton 或 Wine 启动游戏，AppImage、DEB、RPM、Arch 支持应用内更新 |
 
-Windows x64 版主程序与更新助手以 Native AOT 发布，无需另行安装 .NET；macOS 与 Linux 发行包自带 .NET Runtime。Linux 反作弊兼容性取决于运行器、Proton、驱动和游戏版本；历史实机验证不代表所有组合均可运行。准备方法见[兼容运行环境](/cafe-launcher/settings#兼容运行环境-仅-linux)。
+Windows x64 版主程序与更新助手以 Native AOT 发布，无需另行安装 .NET；macOS 与 Linux 发行包自带 .NET Runtime（Linux AppImage 另含独立 Native AOT 更新助手）。Linux 反作弊兼容性取决于运行器、Proton、驱动和游戏版本；历史实机验证不代表所有组合均可运行。准备方法见[兼容运行环境](/cafe-launcher/settings#兼容运行环境-仅-linux)。
 
 ## 项目链接 <span id="project-links"></span> {#项目链接}
 

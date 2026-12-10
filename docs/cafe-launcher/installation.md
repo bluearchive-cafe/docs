@@ -10,7 +10,7 @@
 | macOS Apple Silicon | .app ZIP |
 | Linux x64 | DEB、RPM、Arch 包、AppImage、tar.gz |
 
-Windows x64 版主程序与更新助手以 Native AOT 发布，无需另行安装 .NET；macOS 与 Linux 发行包自带 .NET Runtime。安装前确认游戏目标目录可写、磁盘空间充足，并且网络能持续访问所选下载源。
+Windows x64 版主程序与更新助手以 Native AOT 发布，无需另行安装 .NET；macOS 与 Linux 发行包自带 .NET Runtime（Linux AppImage 另含独立 Native AOT 更新助手）。安装前确认游戏目标目录可写、磁盘空间充足，并且网络能持续访问所选下载源。
 
 > [!WARNING]
 > macOS 与 Linux 为实验性构建。macOS 暂不支持启动游戏；Linux 需要另装 UMU / Proton 或 Wine，且不能保证反作弊在你的组合中可用。
@@ -87,6 +87,8 @@ Cafe Launcher 的 Windows 发行包目前没有 Authenticode 代码签名证书�
 
 通过系统包安装后可运行 `cafe-launcher`。Linux 便携版随包播放器需要 glibc 2.35 及支持 `GLIBCXX_3.4.29` 的 libstdc++；系统不满足时可使用兼容的系统 libmpv，否则视频会回退为静态背景。如果窗口没有出现，请从终端启动，并按缺失库提示补齐系统图形、字体等依赖。
 
+Linux x64 的 AppImage、DEB、RPM（Fedora 系 DNF）与 Arch 包支持经 `SHA256SUMS` 校验的应用内更新：AppImage 通过随包更新助手原位替换当前镜像，系统安装包在交互终端通过 `sudo` 调用对应包管理器完成更新；`tar.gz` 需从发布页手动更新。
+
 发行包不会自动安装 Wine、UMU 或 Proton。启动游戏前请准备[兼容运行环境](/cafe-launcher/settings#兼容运行环境-仅-linux)。Linux 软件包和 AppImage 默认从主目录下的 `YostarGames/BlueArchive_JP` 开始建议游戏目录。
 
 ## 4. 完成首次设置 <span id="_4-complete-first-time-setup"></span> {#_4-完成首次设置}
@@ -109,9 +111,9 @@ Cafe Launcher 的 Windows 发行包目前没有 Authenticode 代码签名证书�
 
 ## 5. 识别或安装游戏 <span id="_5-detect-or-install-the-game"></span> {#_5-识别或安装游戏}
 
-已有游戏时，在向导的游戏安装路径步骤选择现有 `BlueArchive_JP` 目录，或稍后用“选择游戏目录”指定。启动器读取其中的 `manifest.json` 与 `game-launcher-config.json`；有效时直接识别，不需要重新下载完整游戏。文件不全时按当前清单补齐。
+已有游戏时，在向导的游戏安装路径步骤选择现有 `BlueArchive_JP` 目录，也可在首次安装准备对话框点击“定位已安装的游戏”或稍后在“设置 → 游戏”指定。启动器读取其中的 `manifest.json` 与 `game-launcher-config.json`；有效时直接识别，不需要重新下载完整游戏。文件不全时按当前清单补齐。
 
-尚未安装时点击“安装游戏”，等待下载与校验完成。期间可以暂停和继续。
+尚未安装时点击“安装游戏”，在准备对话框中核对、输入或粘贴安装路径后开始安装，等待下载与校验完成。期间可以暂停和继续。
 
 ![游戏下载进度](../assets/screenshots/download-progress.webp)
 

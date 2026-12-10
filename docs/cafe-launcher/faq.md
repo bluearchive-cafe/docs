@@ -28,9 +28,9 @@ Windows 通常选安装程序，需要便携运行时选 `win-x64.zip`。Apple S
 
 ## 启动器提示“游戏正在运行” <span id="the-launcher-says-the-game-is-running"></span> {#启动器提示-游戏正在运行}
 
-关闭游戏后重试。窗口消失但进程残留时，在任务管理器核对 `BlueArchive.exe` 或 `xldr_BlueArchiveOnline_JP_loader_x64.exe`。
+关闭游戏后重试。窗口消失但进程残留时，可通过主按钮、[游戏操作菜单](/cafe-launcher/operations#游戏操作菜单)或系统托盘使用“终止游戏”经确认结束进程，或在任务管理器核对 `BlueArchive.exe` 与 `xldr_BlueArchiveOnline_JP_loader_x64.exe`。Windows 会自动跳过已退出的僵尸进程，并按安装目录排除目录外的同名进程（例如国际服客户端）。
 
-Linux 会识别启动器拥有的游戏，以及映射到安装目录的外部进程。扫描超时或无法确认时也会拒绝写入；请先确认游戏结束，持续误报时导出日志。
+Linux 会识别启动器拥有的游戏，以及映射到安装目录的外部进程，并排除位于外部目录的同名进程。扫描超时或无法确认时也会拒绝写入；请先确认游戏结束，持续误报时导出日志。
 
 ## 启动时提示文件缺失或大小不一致 <span id="launch-verification-reports-missing-files-or-size-mismatches"></span> {#启动时提示文件缺失或大小不一致}
 
@@ -68,7 +68,7 @@ Linux 会识别启动器拥有的游戏，以及映射到安装目录的外部�
 
 默认在启动时检查，也可从“设置 → 关于”手动检查，使用已保存的更新通道。
 
-Windows 安装版和便携版可以阅读发布说明后下载，按同一版本 `SHA256SUMS` 校验，再点“重启以更新”。缺少校验值、匹配包或更新助手时，对话框会说明原因并提供“前往发布页”。macOS 和 Linux 从发布页手动下载、安装。
+Windows 安装版和便携版，以及 Linux x64 的 AppImage、DEB、RPM（Fedora 系 DNF）和 Arch 包可以阅读发布说明后下载，按同一版本 `SHA256SUMS` 校验，再点“重启以更新”：Windows 与 Linux AppImage 由独立更新助手应用，Linux 系统安装包在交互终端经 `sudo` 调用对应包管理器应用。缺少校验值、匹配包或更新工具时，对话框会说明原因并提供“前往发布页”。macOS 和 Linux `tar.gz` 从发布页手动下载、安装。
 
 检查失败不阻止继续使用；测试通道包含预发布，稳定通道只提供稳定版。
 

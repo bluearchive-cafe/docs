@@ -6,12 +6,12 @@ Only one install, update, repair, or uninstall can run at a time. Pausing still 
 
 ## Install and update <span id="安装与更新"></span> {#install-and-update}
 
-1. Select **Install Game** or **Update Game**. A first install opens a preparation dialog to confirm the installation path, download size and required space, and whether to create a desktop shortcut.
+1. Select **Install Game** or **Update Game**. A first install opens a preparation dialog where you can type, paste, or choose **Change** to pick the installation path, confirm download size and required space, and choose whether to create a desktop shortcut.
 2. The launcher fetches the manifest and plans transfers.
 3. Wait for downloads. Files are written to `.tmp` files first and resumed when supported.
 4. After CRC64 verification, the launcher updates the local manifest and game configuration.
 
-Cancelling the first-install preparation dialog starts no download and saves no newly selected path or shortcut. To detect an existing installation, use Settings → Game → **Select Game Directory**.
+Cancelling the first-install preparation dialog starts no download and saves no newly selected path or shortcut. To detect an existing installation, select **Locate installed game** directly in the preparation dialog or configure it under Settings → Game.
 
 ![Download progress](../../assets/screenshots/download-progress.webp)
 
@@ -51,7 +51,9 @@ Select **Start Game** to run the configured verification and launch the entry in
 | Game exited | Session ended; an attributable exit code is shown when available |
 | Launch failure | No successful running state; the main window is restored with an error |
 
-Without a session, the status panel hides the session item, and a normal exit updates the text without another notification. Wine / Proton may not provide an attributable exit code; an early runner exit or damaged environment can cause launch failure.
+Without a session, the status panel hides the session item, and a normal exit updates the text without another notification (when **After game launch** is set to **Minimize to tray**, the main window is automatically restored after the game exits, without a toast). Wine / Proton may not provide an attributable exit code; an early runner exit or damaged environment can cause launch failure.
+
+While the session is **Game starting** or **Game running** and no file task is active, the primary button switches to **Terminate Game**. Selecting it scans and lists detected game processes, then—after confirmation—force-terminates the tracked host process tree and related game processes without touching the launcher itself; if the scan finds no running process, the session immediately settles to **Game exited** without showing a confirmation dialog. Unsaved game progress may be lost, so use it only when the game is frozen or leaves stray processes behind.
 
 Missing or mismatched files lead to a repair prompt:
 
@@ -69,6 +71,7 @@ When ready, use the menu control beside **Start Game**. The main part still laun
 | Add Desktop Shortcut | Create a game entry: Windows `.lnk` or Linux `.desktop`; macOS cannot launch the game, so it is not offered |
 | Open Game Directory | Open the current folder |
 | Repair | Check CRC64 integrity and restore files |
+| Terminate Game | Scan and force-terminate running game processes after confirmation (including processes started externally or left after restarting the launcher) |
 | Uninstall | Remove the whole game directory after confirming its scope |
 
 The Windows shortcut points at the distribution's own `run.bat`, so double-clicking matches a direct game start. The Linux shortcut goes through the launcher's `--launch-game` flow; AppImage users must keep the image file instead of deleting it.
@@ -104,6 +107,6 @@ With minimize-to-tray close behavior, the close button hides the window and keep
 
 ![Tray menu](../../assets/screenshots/system-tray.webp)
 
-The launch item shows starting/running session status. Actions needing confirmation or Settings restore the main window. Running the launcher again activates the existing instance. One instance owns each data directory, including across Linux login sessions.
+The launch item shows starting/running session status, and **Terminate Game** is enabled in the tray menu during an active session (restoring the main window before showing confirmation). Actions needing confirmation or Settings restore the main window. Running the launcher again activates the existing instance. One instance owns each data directory, including across Linux login sessions.
 
 Screenshots show Chinese and may be from earlier versions; follow the text for current controls.

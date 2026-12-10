@@ -28,9 +28,9 @@ If it still fails, record the filename and exact error, increase and save the lo
 
 ## The launcher says the game is running <span id="启动器提示-游戏正在运行"></span> {#the-launcher-says-the-game-is-running}
 
-Close the game and retry. If its window has disappeared, check Task Manager for `BlueArchive.exe` or `xldr_BlueArchiveOnline_JP_loader_x64.exe`.
+Close the game and retry. If its window has disappeared, use **Terminate Game** from the primary button, [game menu](/en/cafe-launcher/operations#game-menu), or system tray to end stray processes after confirmation, or check Task Manager for `BlueArchive.exe` and `xldr_BlueArchiveOnline_JP_loader_x64.exe`. Windows automatically skips exited zombie processes and excludes same-named processes running outside the game installation directory (such as the global Steam client).
 
-Linux identifies launcher-owned games and external processes mapped to the installation. An inconclusive or timed-out scan also blocks writes. Confirm the game has ended; export logs if detection remains incorrect.
+Linux identifies launcher-owned games and external processes mapped to the installation while excluding same-named processes from external directories. An inconclusive or timed-out scan also blocks writes. Confirm the game has ended; export logs if detection remains incorrect.
 
 ## Launch verification reports missing files or size mismatches <span id="启动时提示文件缺失或大小不一致"></span> {#launch-verification-reports-missing-files-or-size-mismatches}
 
@@ -68,7 +68,7 @@ Colors use cover art or the first frame and stay stable during playback. Failure
 
 Checks run at startup by default, or manually under Settings → About, using the saved update channel.
 
-Windows installed and portable builds show release notes, download, verify against the same release's `SHA256SUMS`, then Restart to Update. Missing checksums, packages, or updater lead to an explained Open Release Page fallback. macOS and Linux require manual download and installation.
+Windows installed and portable builds, as well as Linux x64 AppImage, DEB, RPM (Fedora-based DNF), and Arch packages, show release notes, download, verify against the same release's `SHA256SUMS`, then Restart to Update: Windows and Linux AppImage apply the package via an independent updater helper, while Linux system packages invoke the corresponding package manager with `sudo` in an interactive terminal. Missing checksums, packages, or update tools lead to an explained Open Release Page fallback. macOS and Linux `tar.gz` require manual download and installation.
 
 Check failures do not block use. Beta includes prereleases; stable offers stable releases only.
 

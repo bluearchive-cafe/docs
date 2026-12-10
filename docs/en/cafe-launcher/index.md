@@ -29,7 +29,7 @@ Availability depends on the platform. Windows is supported; macOS and Linux limi
 
 ### Game management <span id="游戏管理"></span> {#game-management}
 
-Install, incrementally update, repair, launch, and uninstall from the main window. Launch verification checks file existence and size; repair checks file contents using CRC64. Game uninstall removes the whole game directory, with its scope and path shown before confirmation.
+Install, incrementally update, repair, launch, terminate the game, and uninstall from the main window. Launch verification checks file existence and size; repair checks file contents using CRC64. Game uninstall removes the whole game directory, with its scope and path shown before confirmation.
 
 ### Downloads and networking <span id="下载与网络"></span> {#downloads-and-networking}
 
@@ -39,7 +39,7 @@ Choose Official or Cafe download sources, use up to 10 concurrent transfers, lim
 
 Use English, Simplified Chinese, Traditional Chinese, or Japanese; system/light/dark themes; wallpaper-derived colors; custom images; and local video backgrounds. Preview appearance changes, then save or discard them.
 
-A system tray, local log viewer, and ZIP diagnostics export are included. Windows can download and verify launcher updates in-app; macOS and Linux use manual installation from the release page.
+A system tray, local log viewer, and ZIP diagnostics export are included. Windows and Linux x64 (AppImage, DEB, RPM, Arch) can download and verify launcher updates in-app; macOS and Linux `tar.gz` use manual installation from the release page.
 
 ### Chinese localization resources <span id="汉化资源"></span> {#chinese-localization-resources}
 
@@ -51,9 +51,9 @@ The Cafe download source provides game text, main-story Chinese voice, and image
 | --- | --- | --- |
 | Windows 10 1809+ / Windows 11 | x64 | Supported, including game launch, video backgrounds, and in-app updates |
 | macOS | Apple Silicon | Experimental; install, update, and repair; no game launch |
-| Linux | x64 | Experimental; game launch through separately installed UMU / Proton or Wine |
+| Linux | x64 | Experimental; game launch through separately installed UMU / Proton or Wine, with in-app updates for AppImage, DEB, RPM, and Arch |
 
-The Windows x64 launcher and updater are published as Native AOT and require no separate .NET installation; macOS and Linux packages include the .NET Runtime. Linux anti-cheat compatibility depends on the runner, Proton build, drivers, and game version; historical hardware testing does not establish support for every combination. See [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
+The Windows x64 launcher and updater are published as Native AOT and require no separate .NET installation; macOS and Linux packages include the .NET Runtime (Linux AppImage also bundles a Native AOT updater helper). Linux anti-cheat compatibility depends on the runner, Proton build, drivers, and game version; historical hardware testing does not establish support for every combination. See [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
 
 ## Project links <span id="项目链接"></span> {#project-links}
 
