@@ -3,8 +3,8 @@ import type { DefaultTheme } from 'vitepress'
 export const zhTheme: DefaultTheme.Config = {
   nav: [
     { text: '首页', link: '/' },
-    { text: '汉化客户端', link: '/guide/' },
-    { text: 'Cafe Launcher', link: '/cafe-launcher/' },
+    { text: '汉化客户端', link: '/guide/', activeMatch: '^/(guide|platform)/' },
+    { text: 'Cafe Launcher', link: '/cafe-launcher/', activeMatch: '^/cafe-launcher/' },
     { text: '下载', link: 'https://bluearchive.cafe/download' }
   ],
 
@@ -30,14 +30,32 @@ export const zhTheme: DefaultTheme.Config = {
     {
       text: 'Cafe Launcher',
       items: [
-        { text: '项目介绍', link: '/cafe-launcher/' },
-        { text: '安装与首次使用', link: '/cafe-launcher/installation' },
-        { text: '设置参考', link: '/cafe-launcher/settings' },
-        { text: '游戏操作', link: '/cafe-launcher/operations' },
-        { text: '资源面板', link: '/cafe-launcher/resource-panel' },
-        { text: '卸载与数据', link: '/cafe-launcher/uninstall' },
-        { text: '常见问题', link: '/cafe-launcher/faq' },
-        { text: '反馈指南', link: '/cafe-launcher/feedback' }
+        { text: '项目概览', link: '/cafe-launcher/' },
+        {
+          text: '开始使用',
+          collapsed: false,
+          items: [
+            { text: '安装与首次使用', link: '/cafe-launcher/installation' },
+            { text: '游戏操作', link: '/cafe-launcher/operations' }
+          ]
+        },
+        {
+          text: '配置与管理',
+          collapsed: false,
+          items: [
+            { text: '设置参考', link: '/cafe-launcher/settings' },
+            { text: '资源面板', link: '/cafe-launcher/resource-panel' },
+            { text: '卸载与数据', link: '/cafe-launcher/uninstall' }
+          ]
+        },
+        {
+          text: '排障与支持',
+          collapsed: false,
+          items: [
+            { text: '常见问题', link: '/cafe-launcher/faq' },
+            { text: '反馈指南', link: '/cafe-launcher/feedback' }
+          ]
+        }
       ]
     }
   ],

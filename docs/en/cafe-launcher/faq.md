@@ -1,107 +1,117 @@
-# Frequently Asked Questions <span id="常见问题"></span> {#frequently-asked-questions}
+# FAQ <span id="常见问题"></span> {#frequently-asked-questions}
 
-Find the symptom below. If it persists, retain the exact error and occurrence time, then [export diagnostics](/en/cafe-launcher/feedback).
+Check the symptom below first. If the issue persists, note the exact error message and time, then follow the [Feedback Guide](/en/cafe-launcher/feedback) to export logs and open an Issue.
 
-## Which package should I download? <span id="应该下载哪个文件"></span> {#which-package-should-i-download}
+## Installation and Security <span id="安装与安全"></span> {#installation-and-security}
 
-Most Windows users can use the installer; choose `win-x64.zip` for portable use. Apple Silicon uses `osx-arm64.zip`. Linux packages depend on your distribution. See the [package table](/en/cafe-launcher/installation#_2-download-the-right-package).
+### Which package should I download? <span id="应该下载哪个文件"></span> {#which-package-should-i-download}
 
-## Windows warns about an unknown publisher or SmartScreen / Smart App Control blocks the app <span id="windows-提示未知发布者或被-smartscreen-阻止"></span> {#windows-warns-unknown-publisher-or-blocks-the-app}
+On Windows, choose `Cafe.Launcher_v*_setup.exe` for standard installation or `Cafe.Launcher_v*_win-x64.zip` for portable use. Choose `osx-arm64.zip` or Homebrew Cask on Apple Silicon Macs, and the matching DEB, RPM, Arch package, AppImage, or `tar.gz` on Linux. See the full table in [Installation and First Run](/en/cafe-launcher/installation#_2-download-the-right-package).
 
-The packages are currently not Authenticode-signed, so Windows may show an unknown publisher, a SmartScreen warning, or block the app outright with Smart App Control. Download only from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and verify `SHA256SUMS`; when SmartScreen offers **More info**, you can choose **Run anyway**, and for the portable ZIP open **Properties** and select **Unblock** before extracting. Smart App Control usually offers no **Run anyway**; turning it off reduces protection and re-enabling it normally requires resetting or reinstalling Windows. Whether to disable it is your decision and risk. See the full steps and disclaimer in the [installation guide](/en/cafe-launcher/installation#windows-security-warnings).
+### Windows warns "Unknown publisher" or blocks the app via SmartScreen / Smart App Control <span id="windows-提示未知发布者或被-smartscreen-阻止"></span> {#windows-warns-unknown-publisher-or-blocks-the-app}
 
-## Can I reuse files downloaded by the official launcher? <span id="可以复用官方启动器下载的游戏吗"></span> {#can-i-reuse-files-downloaded-by-the-official-launcher}
+Windows packages are currently not Authenticode-signed, so Windows may trigger SmartScreen prompts or Smart App Control blocks on Windows 11. Download only from official [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and verify with `SHA256SUMS`:
 
-Yes. Select the existing `BlueArchive_JP` directory in the wizard's game installation path step or under Settings → Game. The launcher reads `manifest.json` and `game-launcher-config.json` and validates the game identity. Avoid simultaneous downloads, repairs, or other changes by both launchers.
+- When SmartScreen offers **More info**, expand it and choose **Run anyway** after verifying the source and checksum.
+- For portable ZIPs, open **Properties** before extracting and check **Unblock**.
+- Smart App Control typically offers no **Run anyway** option; disabling it reduces system protection and re-enabling normally requires resetting or reinstalling Windows.
 
-## Downloads are slow <span id="下载速度很慢"></span> {#downloads-are-slow}
+See [Windows security warnings](/en/cafe-launcher/installation#windows-security-warnings) for full steps and disclaimers.
 
-Check unlimited speed → a suitable proxy mode → disk space and write speed → pause and resume. You can also switch sources; repair installed game files afterward to match the new resources.
+### Can I reuse files downloaded by the official launcher? <span id="可以复用官方启动器下载的游戏吗"></span> {#can-i-reuse-files-downloaded-by-the-official-launcher}
 
-Restarting can recover a matching task. Explicitly selecting Stop discards its recovery record.
+Yes. Select your existing `BlueArchive_JP` directory in the setup wizard's Game Install Path step, via **Locate installed game** in the first-install preparation dialog, or under **Settings → Game**. The launcher reads `manifest.json` and `game-launcher-config.json` without redownloading the whole game. Avoid running both launchers against the same directory simultaneously.
 
-## Downloads fail, verification fails, or retries keep repeating <span id="下载失败、校验失败或反复重试"></span> {#downloads-fail-verification-fails-or-retries-keep-repeating}
+## Downloads, Updates, and Launching <span id="下载、更新与启动"></span> {#downloads-updates-and-launching}
 
-Close the game, confirm directory writability and free space, and check security software for blocked `.tmp` or game writes. Try another download source and repair if appropriate.
+### Downloads are slow <span id="下载速度很慢"></span> {#downloads-are-slow}
 
-If it still fails, record the filename and exact error, increase and save the log level, reproduce, then export. Do not delete unknown temporary files during operations; let the launcher stop and finish cleanup first.
+Check in order: verify **Download Speed Limit** is **Unlimited** under **Settings → Download & Network** → check whether your **Proxy** mode matches your network → check target disk space and write speed → try pausing and resuming, or switching download sources (repair after switching sources for an existing installation). Normal exit preserves resumable checkpoints; clicking **Stop** discards them.
 
-## The launcher says the game is running <span id="启动器提示-游戏正在运行"></span> {#the-launcher-says-the-game-is-running}
+### Downloads fail, verification fails, or retries keep repeating <span id="下载失败、校验失败或反复重试"></span> {#downloads-fail-verification-fails-or-retries-keep-repeating}
 
-Close the game and retry. If its window has disappeared, use **Terminate Game** from the primary button, [game menu](/en/cafe-launcher/operations#game-menu), or system tray to end stray processes after confirmation, or check Task Manager for `BlueArchive.exe` and `xldr_BlueArchiveOnline_JP_loader_x64.exe`. Windows automatically skips exited zombie processes and excludes same-named processes running outside the game installation directory (such as the global Steam client).
+Close the game, confirm the target directory is writable with adequate free space, and check whether security software is blocking `.tmp` writes. Switch download sources and repair if needed. Do not manually delete `.tmp` files while a task is active—stop the task and let cleanup finish first. If failures persist, note the filename and exact error, raise the log level, reproduce, and export logs.
 
-Linux identifies launcher-owned games and external processes mapped to the installation while excluding same-named processes from external directories. An inconclusive or timed-out scan also blocks writes. Confirm the game has ended; export logs if detection remains incorrect.
+### The launcher says "Game is running" <span id="启动器提示-游戏正在运行"></span> {#the-launcher-says-the-game-is-running}
 
-## Launch verification reports missing files or size mismatches <span id="启动时提示文件缺失或大小不一致"></span> {#launch-verification-reports-missing-files-or-size-mismatches}
+Close the game normally and retry. If the window is gone but a process remains, use **Terminate Game** from the primary button, [game menu](/en/cafe-launcher/operations#game-menu), or system tray, or check Task Manager for `BlueArchive.exe` and `xldr_BlueArchiveOnline_JP_loader_x64.exe`.
 
-Run Repair under Settings → Game. Switching to the remote manifest only changes the checking reference; it does not repair files. None can temporarily isolate verification problems but does not establish file integrity.
+Windows automatically skips exited zombie processes and excludes same-name processes outside your configured game directory (such as the Steam Global client). Linux identifies processes via launcher ownership markers and install-directory mappings while excluding external directories or prefixes. If scanning times out or cannot confirm safety, write operations are conservatively refused; export logs if false positives persist.
 
-## How do Official and Cafe sources differ? <span id="官方下载源与-cafe-下载源有什么区别"></span> {#how-do-official-and-cafe-sources-differ}
+### Launch verification reports missing files or size mismatches <span id="启动时提示文件缺失或大小不一致"></span> {#launch-verification-reports-missing-files-or-size-mismatches}
 
-Official supplies original Yostar JP resources. Cafe supplies Chinese-localized resources from BlueArchive.Cafe and enables the Resource Panel. Chinese system languages default to Cafe; others default to Official. You can change this in Settings.
+Run **Repair** from **Settings → Game** or the game menu. Switching Launch verification to **Remote Manifest** only changes the verification source without repairing files; **None** only bypasses verification temporarily and does not guarantee intact files.
 
-Repair after switching to match the new manifest. Resource switches are saved separately for the localization UID; see [Resource Panel](/en/cafe-launcher/resource-panel).
+### How do Official and Cafe download sources differ? <span id="官方下载源与-cafe-下载源有什么区别"></span> {#how-do-official-and-cafe-sources-differ}
 
-## Settings changes did not take effect <span id="修改设置后没有生效"></span> {#settings-changes-did-not-take-effect}
+The Official download source delivers original Yostar JP files; the Cafe download source delivers Chinese-localized resources from BlueArchive.Cafe and enables the [Resource Panel](/en/cafe-launcher/resource-panel). Chinese UI cultures default to Cafe and other languages default to Official. You can switch anytime in Settings, then repair your installation.
 
-Check that you selected Save. Appearance preview does not persist by itself and is restored on discard. Main-window path actions save immediately; path edits inside Settings require Save. Network requests and manual update checks use saved preferences. Save or discard an unsaved draft before leaving Settings.
+### Why did the next task not start? <span id="为什么另一游戏的任务没有开始"></span> {#why-did-the-other-games-task-not-start}
 
-## Why did my task not start immediately? <span id="为什么另一游戏的任务没有开始"></span> {#why-did-the-other-games-task-not-start}
+Install, update, repair, and uninstall share a single task slot. A paused task still occupies that slot, and clicking Stop requires waiting for cleanup and refresh to finish. Blocked requests do not queue automatically; wait for the active task to finish. Launching the game is also blocked while file tasks are running.
 
-Install, update, repair, and uninstall share one task slot. Pausing still holds the slot, and Stop must finish cleanup before another action starts. Blocked requests are not queued; finish or stop the current task, wait for cleanup, then retry. The game cannot start while a file operation is running.
+## Settings, Appearance, and Video Backgrounds <span id="设置、外观与视频背景"></span> {#settings-appearance-and-video-backgrounds}
 
-## Where are motion and color extraction settings? <span id="找不到动态效果或取色算法"></span> {#where-are-motion-and-color-extraction-settings}
+### Settings changes did not take effect <span id="修改设置后没有生效"></span> {#settings-changes-did-not-take-effect}
 
-Motion is under Settings → Appearance → Theme and motion. Extraction algorithm, color variant, and neutrals are in the collapsed Advanced colors section. The extraction option appears only for wallpaper-derived accents. See [Appearance](/en/cafe-launcher/settings#appearance).
+Make sure you clicked **Save** in the bottom bar. Live appearance previews do not persist until saved, and discarding restores prior values. Proxy, HTTP/2, log level, and manual update checks read saved settings; editing the game path in Settings also requires Save before maintenance buttons re-enable.
 
-## Video background does not play or has no sound <span id="视频背景不播放或没有声音"></span> {#video-background-does-not-play-or-has-no-sound}
+### Where are motion and color extraction settings? <span id="找不到动态效果或取色算法"></span> {#where-are-motion-and-color-extraction-settings}
 
-1. Windows x64, the Linux portable build, and the macOS portable build include the player; Linux system packages install it through the package manager. A missing or incompatible player falls back to the static background.
-2. Choose Settings → Appearance → Background → Custom and a local `.mp4`, `.mkv`, or `.webm`.
-3. Restore a visible window and check whether reduced motion or system animation preferences paused playback; reduced motion shows only the first frame as a still.
-4. Volume defaults to 0. Raise it and unmute; adjustments while muted change retained volume only.
-5. On failure, review the notice and logs, select a playable file, and ensure the complete package's video runtime is present. Linux audio also requires a working system audio service and ALSA configuration.
+- **Motion** is under **Settings → Appearance → Theme and motion**.
+- **Color extraction algorithm**, **Palette variant**, and **Neutral colors** are inside the collapsed **Advanced colors** section; the extraction algorithm appears only when Theme Color is set to **From Wallpaper**.
 
-Colors use cover art or the first frame and stay stable during playback. Failure and unsupported platforms show the bundled static fallback.
+See [Appearance settings](/en/cafe-launcher/settings#appearance).
 
-## How does the launcher update itself? <span id="启动器如何更新"></span> {#how-does-the-launcher-update-itself}
+### Video background does not play or has no sound <span id="视频背景不播放或没有声音"></span> {#video-background-does-not-play-or-has-no-sound}
 
-Checks run at startup by default, or manually under Settings → About, using the saved update channel.
+1. Under **Settings → Appearance → Background**, choose **Custom** and pick a local `.mp4`, `.mkv`, or `.webm` file.
+2. Ensure the window is visible and focused, and **Motion** is not set to **Reduced motion** (which pauses video on the first frame as a still).
+3. Video volume defaults to `0`; raise the slider and verify **Mute** is off.
+4. Keep the bundled video runtime intact; on Linux system packages, ensure `libmpv` and your audio service / ALSA configuration are working.
 
-Windows installed and portable builds, as well as Linux x64 AppImage, DEB, RPM (Fedora-based DNF), and Arch packages, show release notes, download, verify against the same release's `SHA256SUMS`, then Restart to Update: Windows and Linux AppImage apply the package via an independent updater helper, while Linux system packages invoke the corresponding package manager with `sudo` in an interactive terminal. Missing checksums, packages, or update tools lead to an explained Open Release Page fallback. macOS and Linux `tar.gz` require manual download and installation.
+Playback failures or missing runtimes fall back automatically to the bundled static background. Wallpaper colors are extracted once from cover art or the first frame, not updated per frame.
 
-Check failures do not block use. Beta includes prereleases; stable offers stable releases only.
+### Recovering from a damaged settings file <span id="设置文件损坏后如何恢复"></span> {#recover-damaged-settings}
 
-## Can Linux launch the game? <span id="linux-能直接运行游戏吗"></span> {#can-linux-launch-the-game}
+If `settings.json` cannot be parsed, the launcher backs it up to `settings.json.bak` in the data directory and starts with defaults; if only individual fields are invalid, only those fields are reset. After exiting the launcher completely, you can inspect `settings.json.bak` to restore valid values manually (a new backup overwrites the previous one).
 
-The experimental Linux x64 launcher runs the game through separately installed UMU / Proton or Wine. Historical testing includes Arch + UMU 1.4.4 + UMU-Proton 10.0-4 with NTFS3 game files. Anti-cheat compatibility varies with environment and game versions; other combinations are not guaranteed. See [runtime settings](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
+## Platforms and Launcher Self-Update <span id="平台与启动器自更新"></span> {#platforms-and-launcher-self-update}
 
-## Can the macOS launcher launch the game? <span id="macos-能启动游戏吗"></span> {#can-the-macos-launcher-launch-the-game}
+### How does the launcher update itself? <span id="启动器如何更新"></span> {#how-does-the-launcher-update-itself}
 
-Currently no. The Apple Silicon build installs, updates, and repairs files but does not provide a compatibility layer for launching the Windows game.
+The launcher checks in the background at startup by default, or manually under **Settings → About → Check for Updates**, using your saved update channel and proxy:
 
-## How do I view or export logs? <span id="如何查看或导出日志"></span> {#how-do-i-view-or-export-logs}
+- **Windows (Installer / Portable) and Linux x64 AppImage**: Downloads, verifies against `SHA256SUMS`, and applies via the independent updater helper when you click **Restart to Update**.
+- **Linux x64 DEB, RPM (DNF), and Arch packages**: Verifies via `SHA256SUMS`, then opens an interactive terminal invoking the system package manager with `sudo`.
+- **macOS and Linux `tar.gz` (or when a verifiable package/tool is missing)**: Click **Open Release Page** to download and install manually.
 
-Under Settings → Advanced, View Log browses loaded records, Export Logs creates a ZIP for a time range, and Open Data Directory locates the originals. Exports stay local; review paths and UIDs before sharing. See [Export logs](/en/cafe-launcher/feedback#export-logs).
+### Can Linux launch the game directly? <span id="linux-能直接运行游戏吗"></span> {#can-linux-launch-the-game}
 
-## How do I recover damaged settings? <span id="recover-damaged-settings"></span> {#recover-damaged-settings}
+Linux x64 builds are experimental and launch the game through separately installed UMU / Proton or Wine. Historical hardware testing covered `Arch Linux + UMU 1.4.4 + UMU-Proton 10.0-4 + NTFS3`, but anti-cheat compatibility varies by environment and game version and is not guaranteed on every setup. See [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
 
-If `settings.json` cannot be parsed, the launcher first copies it to `settings.json.bak` in the data directory, then starts with default settings. If the structure is readable but individual fields are invalid, only those fields are reset. After closing the launcher, you can restore a complete backup from `settings.json.bak`; a newer recovery copy replaces older ones.
+### Can the macOS launcher launch the game? <span id="macos-能启动游戏吗"></span> {#can-the-macos-launcher-launch-the-game}
 
-## How do I remove everything? <span id="如何彻底卸载"></span> {#how-do-i-remove-everything}
+Not currently. Apple Silicon builds support installing, updating, and repairing game files, but do not yet include a compatibility layer to launch the Windows game client.
 
-Remove the application, user data, and game directory separately. Check scope and back up first, then follow [Uninstall and data](/en/cafe-launcher/uninstall). Removing user data also deletes managed compatibility environments inside it.
+## Logs, Uninstallation, and Historical Issues <span id="日志、卸载与历史问题"></span> {#logs-uninstallation-and-historical-issues}
 
-## Language resources are missing at startup <span id="启动时提示语言资源缺失怎么办"></span> {#language-resources-are-missing-at-startup}
+### How do I view or export logs? <span id="如何查看或导出日志"></span> {#how-do-i-view-or-export-logs}
 
-If startup fails and the log reports missing or unloadable language resources, download the complete package again from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and reinstall or extract it fully. Do not replace only the main executable and do not delete the package's language folders. User data and game files need no removal; if it still fails, provide logs through the [feedback guide](/en/cafe-launcher/feedback).
+Go to **Settings → Advanced → Diagnostics**: **View Log** filters and searches loaded entries, while **Export Logs** creates a local diagnostics ZIP for a chosen time range without uploading. See [Export logs](/en/cafe-launcher/feedback#export-logs).
 
-## v1.1.0-beta.5 crashes at startup <span id="v1-1-0-beta-5-启动器无法启动-启动即崩溃"></span> {#v1-1-0-beta-5-crashes-at-startup}
+### How do I remove everything? <span id="如何彻底卸载"></span> {#how-do-i-remove-everything}
 
-This is a historical issue: the initial beta.5 build lacked a concrete `WindowFilePickerService` registration. Logs contain `NoServiceRegistered, Cafe.Launcher.Avalonia.Services.WindowFilePickerService`; the affected CommitSha was `b33915d`.
+Game files, the launcher application, and user data must be removed separately; deleting user data also removes launcher-managed compatibility prefixes. Back up important files first and follow [Uninstall and Data](/en/cafe-launcher/uninstall).
 
-It was subsequently fixed. Replace that build with a newer complete package from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases). Separate game files and user settings are preserved. For startup failures in other builds, investigate the actual current error.
+### Language resources are missing at startup <span id="启动时提示语言资源缺失怎么办"></span> {#language-resources-are-missing-at-startup}
 
-## I still need help <span id="仍然无法解决"></span> {#i-still-need-help}
+Download the full package for your platform from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and reinstall or extract the complete archive. Do not replace only the main executable or remove bundled localization files. Your user data and game directory do not need to be deleted.
 
-Follow the [feedback guide](/en/cafe-launcher/feedback) with version, environment, steps, expected and actual behavior, and a reviewed log ZIP, then open an [Issue](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/issues).
+### v1.1.0-beta.5 crashes at startup <span id="v1-1-0-beta-5-启动器无法启动-启动即崩溃"></span> {#v1-1-0-beta-5-crashes-at-startup}
+
+This is a resolved historical issue: early `v1.1.0-beta.5` builds (Commit `b33915d`) lacked a concrete `WindowFilePickerService` registration, logging `NoServiceRegistered, Cafe.Launcher.Avalonia.Services.WindowFilePickerService`. Download a newer full release package from [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and install over it; your game directory and settings will be preserved.
+
+### I still need help <span id="仍然无法解决"></span> {#i-still-need-help}
+
+Follow the [Feedback Guide](/en/cafe-launcher/feedback) to gather your version, environment, reproduction steps, and reviewed diagnostic ZIP, then open an issue on [GitHub Issues](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/issues).

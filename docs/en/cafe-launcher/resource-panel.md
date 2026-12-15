@@ -1,44 +1,50 @@
 # Resource Panel <span id="资源面板"></span> {#resource-panel}
 
-Read and save server-side resource preferences for a localization UID. Open the panel with the clipboard icon left of the title-bar settings gear.
+The Resource Panel reads and saves server-side Chinese-localized resource preferences on BlueArchive.Cafe for a localization UID. Open it using the clipboard icon to the left of the Settings gear in the title bar.
 
-![Resource Panel](../../assets/screenshots/resource-panel.webp)
+![Resource Panel (Chinese interface)](../../assets/screenshots/resource-panel.webp)
+
+*Note: Shared screenshots show the Chinese interface and may come from earlier versions.*
 
 > [!IMPORTANT]
-> This requires the Cafe download source. On Official, the panel offers a source switch. [Repair the game](/en/cafe-launcher/operations#repair) afterward when prompted so files match the new manifest.
+> The Resource Panel requires the **Cafe download source**. If you are using the Official download source, the panel prompts you to switch; afterward, [repair the game](/en/cafe-launcher/operations#repair) so local files match the new manifest.
 
-## UID
+## Localization UID {#uid}
 
-Use the **eight-uppercase-letter localization UID**, distinct from the numeric in-game account UID. `ABCDEFGH` illustrates the format.
+The Resource Panel uses an **8-uppercase-letter localization UID** (for example `ABCDEFGH`), which is distinct from the numeric account UID shown in-game.
 
-| Source | Use |
+| Source | How it works |
 | --- | --- |
-| Automatic (default) | Read the local Cookie Library; on Windows, `AppData/LocalLow/YostarJP/BlueArchive/Cookies/Library` under the user profile; Linux reads the selected compatibility prefix |
-| Custom | Enter a UID manually, then use Change UID to edit it |
+| Auto-detect (default) | Reads the `bluearchive.cafe` `uid` cookie from the local game Cookie Library (`AppData/LocalLow/YostarJP/BlueArchive/Cookies/Library` under the user profile on Windows, or inside the selected compatibility prefix on Linux) |
+| Custom | Manually enter an 8-uppercase-letter UID and click **Save UID** to store it locally |
 
-If reading fails, enter the UID in the field and select **Save UID**. If it has not been generated yet, launch once with the Cafe download source, then refresh. The panel keeps a note explaining this requirement.
-
-The source and manual UID are stored locally. Cookie reading only locates the relevant UID; the Cookie file is not uploaded.
+If no localization UID exists yet, launch the game once using the Cafe download source so it is generated, then return and click **Refresh**. Both UID source and custom UID are stored locally in `settings.json`; auto-detect reads the UID locally and never uploads the cookie file.
 
 ## Resource categories <span id="资源类别"></span> {#resource-categories}
 
-| Category | Content |
+| Category | Contents |
 | --- | --- |
-| Game text | Chinese story, interface, item, and other text |
-| Main-story Chinese voice | Chinese dubbing for the main story |
-| Images and video | Chinese-localized image and video resources |
+| Game Text | Chinese-translated story, UI, item, and skill text |
+| Main Story Voice | Chinese voiceovers for the main story |
+| Images & Videos | Localized images, banners, and videos |
 
-Each category has a separate switch and shows the official and localized resource versions. Matching versions show **Ready**; mismatches show **Maintenance Pending**. Pending resources remain selectable but may not match the current game version yet. Wait while loading, or select Refresh after a failure.
+Each category has an independent checkbox and displays version alignment between official and localized resources:
+
+- **Ready**: Localized resources match the current game version.
+- **Maintenance Pending**: Localized resources are not yet aligned with the latest official version; you may still check the option, though it will take effect once updated.
+- **Loading / Failed**: Wait for loading to complete, or click **Refresh** to retry.
 
 ## Save and apply <span id="保存与生效"></span> {#save-and-apply}
 
-1. Confirm the displayed localization UID is the intended one.
-2. Change resource switches.
-3. Select **Save Settings** and wait for success in the status strip.
-4. Restart the game to apply server preferences.
+Resource toggles use **batch saving**—toggling a checkbox does not send an immediate request:
 
-Refresh reads the current server state and versions. Saving requires networking and writes the switches for that UID; it does not directly modify local game files. Disable a category and save to use its original resources.
+1. Verify the target localization UID shown at the top of the panel.
+2. Check or uncheck the three resource categories as desired.
+3. Click **Save Settings** and wait for the confirmation status bar.
+4. Restart the game for the updated server-side preferences to take effect.
 
-If closing the panel, refreshing, or changing the source would discard unsaved changes, the launcher asks for confirmation first. Switches cannot be edited while saving; on failure, the draft is kept so you can retry.
+Unchecking a category and saving reverts that category to original JP resources. **Save Settings** requires internet access and updates only server-side preferences for that UID; it does not directly rewrite local game files.
 
-Changing the local UID does not delete the old server configuration. See the [privacy policy (Chinese)](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md) for data requests. Screenshots show Chinese and may come from earlier versions.
+If you have unsaved toggle changes or an unsubmitted UID input, closing the panel (including pressing Esc), refreshing, switching UID sources, or submitting a different UID prompts for confirmation first. Checkboxes are locked while saving; if saving fails, your draft stays intact so you can retry.
+
+Changing or clearing the local UID does not delete the server-side configuration for the previous UID; see the [Privacy Policy (Chinese)](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md).

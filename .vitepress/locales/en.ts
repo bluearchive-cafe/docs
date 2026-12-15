@@ -3,8 +3,8 @@ import type { DefaultTheme } from 'vitepress'
 export const enTheme: DefaultTheme.Config = {
   nav: [
     { text: 'Home', link: '/en/' },
-    { text: 'Chinese Localization', link: '/en/guide/' },
-    { text: 'Cafe Launcher', link: '/en/cafe-launcher/' },
+    { text: 'Chinese Localization', link: '/en/guide/', activeMatch: '^/en/(guide|platform)/' },
+    { text: 'Cafe Launcher', link: '/en/cafe-launcher/', activeMatch: '^/en/cafe-launcher/' },
     { text: 'Download', link: 'https://bluearchive.cafe/download' }
   ],
   sidebar: [
@@ -30,13 +30,31 @@ export const enTheme: DefaultTheme.Config = {
       text: 'Cafe Launcher',
       items: [
         { text: 'Overview', link: '/en/cafe-launcher/' },
-        { text: 'Installation and First Run', link: '/en/cafe-launcher/installation' },
-        { text: 'Settings Reference', link: '/en/cafe-launcher/settings' },
-        { text: 'Game Operations', link: '/en/cafe-launcher/operations' },
-        { text: 'Resource Panel', link: '/en/cafe-launcher/resource-panel' },
-        { text: 'Uninstall and Data', link: '/en/cafe-launcher/uninstall' },
-        { text: 'FAQ', link: '/en/cafe-launcher/faq' },
-        { text: 'Feedback Guide', link: '/en/cafe-launcher/feedback' }
+        {
+          text: 'Getting Started',
+          collapsed: false,
+          items: [
+            { text: 'Installation and First Run', link: '/en/cafe-launcher/installation' },
+            { text: 'Game Operations', link: '/en/cafe-launcher/operations' }
+          ]
+        },
+        {
+          text: 'Configuration and Data',
+          collapsed: false,
+          items: [
+            { text: 'Settings Reference', link: '/en/cafe-launcher/settings' },
+            { text: 'Resource Panel', link: '/en/cafe-launcher/resource-panel' },
+            { text: 'Uninstall and Data', link: '/en/cafe-launcher/uninstall' }
+          ]
+        },
+        {
+          text: 'Troubleshooting',
+          collapsed: false,
+          items: [
+            { text: 'FAQ', link: '/en/cafe-launcher/faq' },
+            { text: 'Feedback Guide', link: '/en/cafe-launcher/feedback' }
+          ]
+        }
       ]
     }
   ],

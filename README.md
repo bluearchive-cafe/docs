@@ -30,13 +30,13 @@ npm run docs:preview
 | .vitepress/config.mts | 站点语言、构建与搜索配置 |
 | .vitepress/locales/ | 中英文导航、侧边栏和主题文案 |
 
-Cafe Launcher 文档按任务拆分：首页 → 安装 → 设置 → 游戏操作 → 资源面板 → 卸载与数据 → 常见问题 → 反馈。旧 user-guide.md 继续作为索引，保留既有入口。
+Cafe Launcher 文档按任务拆分：首页 → 安装 → 游戏操作 → 设置 → 资源面板 → 卸载与数据 → 常见问题 → 反馈。
 
 ## 编写与翻译
 
 先写清“在哪里操作、输入什么、会看到什么结果、失败后怎么办”。设置参考维护完整选项，操作页维护流程，FAQ 通过链接引用；开发内部结构和研究细节留在源码仓库。
 
-中英文采用相同相对路径，英文增加 /en/ 前缀。修改时同步对应页面和旧入口，保持相同信息范围。使用本语言站内绝对路径，例如 /cafe-launcher/settings 与 /en/cafe-launcher/settings。
+中英文采用相同相对路径，英文增加 /en/ 前缀。修改时同步对应页面，保持相同信息范围。使用本语言站内绝对路径，例如 /cafe-launcher/settings 与 /en/cafe-launcher/settings。
 
 标题保留显式锚点，并用内联 span ID 保留另一语言对应锚点；改标题时同步维护两类 ID，使语言切换和旧入链继续可用。新增页面或调整导航时同步 .vitepress/locales/zh.ts 与 en.ts。
 

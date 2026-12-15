@@ -1,112 +1,118 @@
 # Game Operations <span id="游戏操作"></span> {#game-operations}
 
-The main action changes between Install Game, Update Game, and Start Game based on installation and version status. The bottom operation panel stays stable, while progress appears in a floating card above the main action. Failure notifications offer View Log for troubleshooting. The remote content card at the upper right shows banners and notices and collapses when space is tight or task details are open; a failed content load does not block game operations.
+The title bar provides quick access to the Resource Panel, Settings, and window controls. The optional right-hand remote content area displays notices, the banner carousel, news tabs, and community links (a failed card offers **Retry** in place without blocking game tasks). The bottom operation panel keeps a stable layout and adapts its primary button to the current state (**Install Game**, **Update Game**, **Start Game**, **Repair**, or **Terminate Game**).
 
-Only one install, update, repair, or uninstall can run at a time. Pausing still occupies the task slot, and after Stop you must wait for cleanup and refresh before starting another action. Blocked actions report immediately and are not queued.
+> [!NOTE]
+> Only one install, update, repair, or uninstall task can run at a time. A paused task still holds the active slot, and clicking **Stop** requires waiting for cleanup and refresh to finish before starting another task. Blocked actions notify immediately and do not queue automatically.
 
 ## Install and update <span id="安装与更新"></span> {#install-and-update}
 
-1. Select **Install Game** or **Update Game**. A first install opens a preparation dialog where you can type, paste, or choose **Change** to pick the installation path, confirm download size and required space, and choose whether to create a desktop shortcut.
-2. The launcher fetches the manifest and plans transfers.
-3. Wait for downloads. Files are written to `.tmp` files first and resumed when supported.
-4. After CRC64 verification, the launcher updates the local manifest and game configuration.
+1. Click **Install Game** or **Update Game**. First-time installation opens the preparation modal where you can enter, paste, or **Change** the install path, check download size and required space, toggle **Create desktop shortcut** (checked by default), or click **Locate installed game** to reuse an existing installation.
+2. The launcher fetches the remote manifest and calculates required files.
+3. Downloads write to `.tmp` files and resume from existing partial data when supported; fresh downloads compute checksums while writing.
+4. Once all files pass CRC64 verification, local `manifest.json` and `game-launcher-config.json` are updated.
 
-Cancelling the first-install preparation dialog starts no download and saves no newly selected path or shortcut. To detect an existing installation, select **Locate installed game** directly in the preparation dialog or configure it under Settings → Game.
+Canceling the first-install preparation dialog starts no download, saves no draft path, and creates no shortcut.
 
-![Download progress](../../assets/screenshots/download-progress.webp)
+![Download progress (Chinese interface)](../../assets/screenshots/download-progress.webp)
 
-The task progress card shows the current stage, percentage, transferred/total size, and speed; check and verification stages show processed/total files. The card does not show remaining time. While not paused or stopped, 30 seconds without real progress shows a notice that no progress has been detected; it clears when progress resumes.
+During install, update, repair, and automatic resume, a non-modal **task progress card** floats above the primary button. It shows the current stage, percentage, transferred/total size, and speed (during verification it shows processed/total files; no ETA or per-file list is shown). Pressing Esc does not close or stop the card. If no real progress occurs for 30 seconds while active, a stall notice appears and clears automatically once progress resumes.
 
-| Action | Result |
+| Action | Behavior |
 | --- | --- |
-| Pause | Suspend transfers and retain current progress |
-| Resume | Continue using available temporary files |
-| Stop | Confirm cancellation and discard this task's recovery record |
-| Normal exit | Wait for cleanup and preserve a recovery record for next launch |
-| Speed limit | Adjust in [network settings](/en/cafe-launcher/settings#download-and-network) |
+| Pause | Pauses transfers while keeping partial progress |
+| Resume | Continues the task and reuses valid `.tmp` files |
+| Stop | Cancels after confirmation and discards the recovery checkpoint (**Close and Stop** counts as an active stop) |
+| Normal exit | Waits for safe shutdown and saves a recovery checkpoint; resumes automatically on next launch if version, manifest, directory, and download source match |
+| Speed limit | Configured in [Download and Network settings](/en/cafe-launcher/settings#download-and-network) |
 
-**Close and Stop** counts as an explicit stop. Recovery requires matching game version, manifest, directory, and download source; old tasks are not applied to a different installation.
-
-Disk checks credit resumable `.tmp` bytes in the current plan; final verification is still required. Waiting for a response or receiving no data for 60 seconds triggers a network retry. A large file that keeps receiving data has no fixed total transfer deadline.
-
-## Repair <span id="修复"></span> {#repair}
-
-1. Close the game.
-2. Choose **Repair** under Settings → Game or the [game menu](#game-menu).
-3. Confirm and wait for CRC64 checks against the remote manifest; missing or mismatched files are downloaded again.
-4. Review the result. On failure, use View Log or [export diagnostics](/en/cafe-launcher/feedback).
-
-![Repair confirmation](../../assets/screenshots/dialog-repair.webp)
-
-Launch verification checks only existence and size. Use repair for content integrity and after changing download sources so files match the new manifest.
+Disk-space prechecks credit bytes already present in resumable `.tmp` files (final CRC64 verification still applies). Individual requests retry along primary and fallback hosts after 60 seconds without response headers or without read progress; continuously progressing large files have no fixed total duration cap.
 
 ## Launch the game <span id="启动游戏"></span> {#launch-the-game}
 
-Select **Start Game** to run the configured verification and launch the entry in the local installation state. Successful launch minimizes to tray by default; change this under Settings → General.
+Click **Start Game**. The launcher runs your selected [launch verification mode](/en/cafe-launcher/settings#launch-verification), then launches the entry recorded in the local installation state. By default the launcher minimizes to tray after a successful launch; change this under **Settings → General**.
 
 | Session status | Meaning |
 | --- | --- |
-| Game starting | Waiting for the runner and game process |
-| Game running | Game process confirmed |
-| Game exited | Session ended; an attributable exit code is shown when available |
-| Launch failure | No successful running state; the main window is restored with an error |
+| Game starting | Launch requested; waiting for the runner to start and confirm the game process |
+| Game running | Game process family confirmed running |
+| Game exited | Game session ended (includes exit code when attributable) |
+| Launch failed | Failed to reach running state; restores the main window and shows the error |
 
-Without a session, the status panel hides the session item, and a normal exit updates the text without another notification (when **After game launch** is set to **Minimize to tray**, the main window is automatically restored after the game exits, without a toast). Wine / Proton may not provide an attributable exit code; an early runner exit or damaged environment can cause launch failure.
+When no session is active, the status panel hides the session item. Normal exit updates the status text quietly; when **After game launch** is set to **Minimize to tray**, the main window automatically restores once the game exits. If launch verification detects missing files or size mismatches, a repair confirmation dialog appears:
 
-While the session is **Game starting** or **Game running** and no file task is active, the primary button switches to **Terminate Game**. Selecting it scans and lists detected game processes, then—after confirmation—force-terminates the tracked host process tree and related game processes without touching the launcher itself; if the scan finds no running process, the session immediately settles to **Game exited** without showing a confirmation dialog. Unsaved game progress may be lost, so use it only when the game is frozen or leaves stray processes behind.
+![Launch verification failed (Chinese interface)](../../assets/screenshots/dialog-repair-launch-check.webp)
 
-Missing or mismatched files lead to a repair prompt:
+### Terminate Game <span id="终止游戏"></span> {#terminate-game}
 
-![Launch verification failure](../../assets/screenshots/dialog-repair-launch-check.webp)
+While the game is **Game starting** or **Game running** and no file task is active, the primary button switches to **Terminate Game**. The same action is available in the [game menu](#game-menu) and [system tray](#system-tray) (including for externally launched or leftover game processes after restarting the launcher).
 
-Linux requires a [compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only). Game launch is unavailable on macOS.
+Selecting it scans for matching game processes and lists them in a confirmation dialog before forcefully terminating the tracked host process tree and related game processes. It never terminates the launcher itself and excludes same-name processes outside the configured game directory (such as the Steam Global client). If the scan finds the game has already exited, the status settles immediately to **Game exited** without showing a dialog.
+
+> [!WARNING]
+> Force-terminating the game may cause loss of unsaved progress. Use it only when the game is unresponsive or a process is stuck in the background.
+
+Linux launches rely on the [compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only); macOS cannot launch the game.
+
+## Repair <span id="修复"></span> {#repair}
+
+1. Close the game completely.
+2. Choose **Repair** from **Settings → Game** or the [game menu](#game-menu).
+3. Confirm and wait for full CRC64 verification against the remote manifest; missing or mismatched files are redownloaded.
+4. Review the result card; on failure, click **View Log** or follow the [Feedback Guide](/en/cafe-launcher/feedback) to export logs.
+
+![Repair confirmation (Chinese interface)](../../assets/screenshots/dialog-repair.webp)
+
+Launch verification checks only file existence and size and cannot replace Repair. After switching between the Official and Cafe download sources, repair your installation so local files match the new manifest.
 
 ## Game menu <span id="游戏操作菜单"></span> {#game-menu}
 
-When ready, use the menu control beside **Start Game**. The main part still launches directly. Both compact and hidden status-panel layouts provide this control.
+When the game is ready, click the dropdown arrow on the right side of the **Start Game** split button (available regardless of whether the status panel is Compact or Hidden):
 
-| Action | Purpose |
+| Menu item | Purpose |
 | --- | --- |
-| Check for Updates | Refresh the remote game version and main action |
-| Add Desktop Shortcut | Create a game entry: Windows `.lnk` or Linux `.desktop`; macOS cannot launch the game, so it is not offered |
-| Open Game Directory | Open the current folder |
-| Repair | Check CRC64 integrity and restore files |
-| Terminate Game | Scan and force-terminate running game processes after confirmation (including processes started externally or left after restarting the launcher) |
-| Uninstall | Remove the whole game directory after confirming its scope |
+| Check for updates | Refreshes the remote game version and updates the primary button |
+| Create desktop shortcut | Creates a game shortcut (`.lnk` on Windows, `.desktop` on Linux; unavailable on macOS) |
+| Open game folder | Opens the currently saved game directory in the file manager |
+| Repair | Runs full CRC64 verification and restores missing or damaged files |
+| Terminate Game | Scans and, after confirmation, force-terminates running game processes |
+| Uninstall | Removes the entire game directory and local installation records after confirmation |
 
-The Windows shortcut points at the distribution's own `run.bat`, so double-clicking matches a direct game start. The Linux shortcut goes through the launcher's `--launch-game` flow; AppImage users must keep the image file instead of deleting it.
+Windows shortcuts point to `run.bat` inside the game directory. Linux shortcuts invoke the launcher with `--launch-game` to run the full launch pipeline; if you use AppImage, keep the AppImage file in place so the shortcut remains valid.
 
-![Earlier game menu](../../assets/screenshots/game-menu.webp)
+![Game menu (older layout, Chinese interface)](../../assets/screenshots/game-menu.webp)
 
-This screenshot shows an older menu. The current control is beside Start Game.
+*Note: This screenshot shows an older layout; the menu now opens from the right side of the Start Game split button.*
 
 ## Uninstall the game <span id="卸载游戏"></span> {#uninstall-the-game}
 
-Close the game, choose **Uninstall** under Settings → Game or the game menu, and review the full path, estimated size, and optional managed compatibility-environment cleanup before confirming.
+Close the game, then choose **Uninstall** from **Settings → Game** or the game menu. Review the full target path, estimated size, and the optional **Also remove launcher-managed compatibility data** checkbox.
 
 > [!WARNING]
-> The whole game directory is deleted, including game-downloaded resources and files you added. Installation state, recovery records, and desktop shortcuts are also removed. Back up anything needed first.
+> Uninstall removes the **entire game directory** by default—including game-downloaded assets and user-added files—along with local installation state, download checkpoints, and desktop shortcuts. Back up anything you want to keep beforehand.
 
-The panel shows scanning, deletion progress, and results, including paths that could not be removed. Keep the launcher open; minimizing is allowed. A custom Prefix outside the game directory and selected managed subtree is preserved.
+Uninstallation runs in three stages (**Scan files → Delete files → Clean up records**). Closing or exiting the launcher is disabled while uninstalling (you may minimize). Custom prefixes located outside the game directory and the selected managed subtree are preserved.
 
-Launcher removal is separate. See [Uninstall and data](/en/cafe-launcher/uninstall).
+To remove the launcher application or user data, see [Uninstall and Data](/en/cafe-launcher/uninstall).
 
 ## Log viewer <span id="日志查看器"></span> {#log-viewer}
 
-Open Settings → Advanced → **View Log** to browse, search, and filter current and rotated logs.
+Open from **Settings → Advanced → Diagnostics → View Log**, or via **View Log** in an error prompt. Filter by severity (`All`, `Verbose`, `Debug`, `Information`, `Warning`, `Error`, `Fatal`) and search by keyword.
 
-![Log viewer](../../assets/screenshots/log-viewer.webp)
+![Log viewer (Chinese interface)](../../assets/screenshots/log-viewer.webp)
 
-Records load in batches. Filters and search apply only to loaded records. For a complete issue time range, [export logs](/en/cafe-launcher/feedback#export-logs).
+Entries load incrementally; filtering and search apply only to currently loaded entries. Use **Load earlier entries** to fetch older records, or click **Export Logs** inside the viewer to package a complete time range (see [Export logs](/en/cafe-launcher/feedback#export-logs)).
 
-The log viewer can overlay Settings; Export Logs inside it opens another layer, and Esc returns layer by layer while keeping the settings draft. View Log in an uninstall failure closes the result surface first, then returns to the home screen when the viewer closes.
+Both the log viewer and log export overlay Settings without discarding your settings draft; pressing Esc steps back one layer at a time. Opening the viewer from an uninstall result closes the result overlay and returns to the main window when closed.
 
 ## System tray <span id="系统托盘"></span> {#system-tray}
 
-With minimize-to-tray close behavior, the close button hides the window and keeps the process running. The tray menu can show the main window, start the game, open Settings, or exit completely.
+When **Close behavior** is **Minimize to tray**, clicking the window close button hides the window while keeping the launcher running (if no system tray is available, it falls back to minimizing to the taskbar).
 
-![Tray menu](../../assets/screenshots/system-tray.webp)
+The tray context menu provides: **Show Main Window**, **Start Game** (displays session status while active), **Terminate Game** (enabled during an active session; restores the main window before showing confirmation), **Settings**, and **Exit Launcher**.
 
-The launch item shows starting/running session status, and **Terminate Game** is enabled in the tray menu during an active session (restoring the main window before showing confirmation). Actions needing confirmation or Settings restore the main window. Running the launcher again activates the existing instance. One instance owns each data directory, including across Linux login sessions.
+![System tray menu (Chinese interface)](../../assets/screenshots/system-tray.webp)
 
-Screenshots show Chinese and may be from earlier versions; follow the text for current controls.
+Only one launcher instance may run per user data directory; launching again brings the existing window to the front.
+
+*Note: Shared screenshots show the Chinese interface and may come from earlier versions; follow the text for current button positions and menu items.*
