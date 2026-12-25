@@ -1,49 +1,40 @@
 # Installation and First Run <span id="安装与首次使用"></span> {#installation-and-first-run}
 
-Follow these five steps to download, install, and configure Cafe Launcher. If you already downloaded the game with the official launcher, you can reuse the existing directory without uninstalling the official launcher first.
+This guide walks through downloading and installing Cafe Launcher, completing the first-run wizard, and pointing it to a game folder. If you already have the game from the official launcher, **you do not need to uninstall the official launcher**—Cafe Launcher can reuse that folder.
 
 ## 1. Check your platform <span id="_1-确认平台"></span> {#_1-check-your-platform}
 
-| Platform | Architecture | Available packages |
-| --- | --- | --- |
-| Windows 10 1809+ / Windows 11 | x64 | Installer (`_setup.exe`), portable ZIP (`_win-x64.zip`) |
-| macOS | Apple Silicon | `.app` ZIP (`_osx-arm64.zip`), Homebrew Cask (`cafe-launcher.rb`) |
-| Linux | x64 | DEB, RPM, Arch package, AppImage, `tar.gz` |
+| Platform | Arch | Packages | Extra .NET needed? |
+| --- | --- | --- | --- |
+| Windows 10 1809+ / Windows 11 | x64 | Installer `_setup.exe`, portable `_win-x64.zip` | No (Native AOT) |
+| macOS (experimental, cannot launch game) | Apple Silicon | `_osx-arm64.zip`, `cafe-launcher.rb` (Homebrew) | No (bundled runtime) |
+| Linux (experimental) | x64 | DEB, RPM, Arch package, AppImage, `tar.gz` | No (bundled runtime) |
 
-The Windows x64 launcher and updater are published as Native AOT and need no separate .NET installation; macOS and Linux packages include the .NET Runtime (Linux AppImage also bundles a Native AOT updater helper). Before installing, make sure your target disk is writable with enough free space and your network can reach the selected download source.
-
-> [!WARNING]
-> macOS and Linux builds are experimental. macOS cannot launch the game. Linux requires separately installed UMU / Proton or Wine, and anti-cheat compatibility is not guaranteed on every setup.
+Ensure the target drive is writable with ample free space (keep 10–20 GB extra beyond the game's size for update staging files) and a stable connection to your chosen download source.
 
 ## 2. Download the right package <span id="_2-下载正确的文件"></span> {#_2-download-the-right-package}
 
-Open [GitHub Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and download the package for your platform:
+Open [GitHub Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and pick the latest stable build for your OS:
 
-| Filename | Use case |
+| File name | Use case |
 | --- | --- |
-| `Cafe.Launcher_v*_setup.exe` | Standard Windows installation (recommended for most Windows users) |
-| `Cafe.Launcher_v*_win-x64.zip` | Portable Windows build (no installation required) |
-| `Cafe.Launcher_v*_osx-arm64.zip` | Apple Silicon Mac application bundle |
-| `cafe-launcher.rb` | macOS Homebrew Cask formula |
-| `Cafe.Launcher_v*_linux-x64.deb` | Debian, Ubuntu, and derivatives |
-| `Cafe.Launcher_v*_linux-x64.rpm` | Fedora, openSUSE, and RPM distributions |
-| `Cafe.Launcher_v*_linux-x64.pkg.tar.zst` | Arch Linux |
-| `Cafe.Launcher_v*_linux-x64.AppImage` | Single-file portable Linux image |
-| `Cafe.Launcher_v*_linux-x64.tar.gz` | Manual Linux archive |
+| `Cafe.Launcher_v*_setup.exe` | Standard Windows install (recommended) |
+| `Cafe.Launcher_v*_win-x64.zip` | Portable Windows build |
+| `Cafe.Launcher_v*_osx-arm64.zip` / `cafe-launcher.rb` | Apple Silicon Mac |
+| `Cafe.Launcher_v*_linux-x64.deb` / `.rpm` / `.pkg.tar.zst` | Debian/Ubuntu, Fedora/openSUSE, Arch |
+| `Cafe.Launcher_v*_linux-x64.AppImage` / `.tar.gz` | Portable Linux |
 
-Choose the latest stable release for everyday use; builds tagged `beta` or similar are prereleases for testing. Every release includes `SHA256SUMS` to verify downloaded files. Older releases may use the `Cafe.Launcher.Avalonia` filename prefix.
+Choose releases without a `beta` tag for everyday use. Each release provides `SHA256SUMS` so you can verify downloads (older releases may use a `Cafe.Launcher.Avalonia` filename prefix).
 
 ## 3. Install the launcher <span id="_3-安装启动器"></span> {#_3-install-the-launcher}
 
-Application files, user data, and game files are stored separately. Exit the previous version before upgrading.
+Application files, user data, and the game folder are stored separately. Exit any running older version before upgrading.
 
 ### Windows installer <span id="windows-安装版"></span> {#windows-installer}
 
-1. Run `Cafe.Launcher_v*_setup.exe` and choose the installer language (English, Simplified Chinese, or Japanese). This affects only the installer; choose the launcher UI language during first-run setup.
-2. Accept the administrator prompt and verify the destination directory (default `C:\Program Files\Cafe Launcher`).
-3. Optionally create a desktop shortcut, finish, and launch Cafe Launcher.
-
-Installation, upgrades, and uninstallation apply to all users and require administrator privileges. Upgrading over an existing installation preserves separate user data and game files.
+1. Run `Cafe.Launcher_v*_setup.exe` and pick the installer's language (installer UI only).
+2. Accept the admin prompt and confirm the install directory (default `C:\Program Files\Cafe Launcher`).
+3. Optionally create a desktop shortcut and finish. Install, upgrade, and uninstall apply to all users and require administrator rights; upgrading preserves game files and user data.
 
 ::: details View installer screenshots (Chinese interface)
 ![Installer language](../../assets/screenshots/installer-language.webp)
@@ -54,73 +45,57 @@ Installation, upgrades, and uninstallation apply to all users and require admini
 
 ### Windows portable build <span id="windows-便携版"></span> {#windows-portable-build}
 
-Extract the complete ZIP archive to a writable directory and run `Cafe.Launcher.exe`. Do not launch it from an archive preview window, and keep all accompanying dependencies and the video runtime intact.
-
-The portable build has no standard uninstall entry, though settings and logs still live in the system user data directory. Verified in-app updates work for both portable and installed builds; for manual replacement, exit first and replace the entire application folder.
+Extract the entire ZIP to a writable directory and run `Cafe.Launcher.exe`. Do not launch from an archive preview window or delete bundled dependencies/video runtimes. There is no uninstaller entry (delete the folder to remove it), though settings and logs still live in the system user data directory.
 
 ### Windows security warnings: SmartScreen and Smart App Control <span id="windows-安全提示"></span> {#windows-security-warnings}
 
-Cafe Launcher's Windows packages are currently not Authenticode-signed. Microsoft Defender SmartScreen may display "Windows protected your PC" or "Unknown publisher", and Smart App Control on Windows 11 may block the installer or `Cafe.Launcher.exe` outright. These warnings stem from signing and reputation checks and do not indicate malware.
+Windows packages are **not Authenticode-signed**. Microsoft Defender SmartScreen may show "Windows protected your PC" / "Unknown publisher", and Windows 11 Smart App Control may block execution outright. These stem from reputation/signing checks, not malware detection.
 
-1. Download only from the official [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) page, check the filename and version, and verify the file with the same release's `SHA256SUMS` if needed.
-2. When SmartScreen offers **More info**, expand it and select **Run anyway** only after confirming the source and checksum.
-3. For the portable ZIP, open **Properties** before extracting and check **Unblock**; otherwise extracted files may retain the internet-origin mark and prompt individually.
-4. Smart App Control usually offers no **Run anyway** option. Turning it off reduces system protection against unsigned programs, and re-enabling it normally requires resetting or reinstalling Windows. Whether to disable it is your decision and risk.
-5. Enterprise, school, or security-software policies may prohibit unsigned executables completely; the steps above cannot bypass those policies.
+1. Download only from official [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) and verify against `SHA256SUMS`.
+2. On SmartScreen, click **More info → Run anyway** after verifying the source and checksum.
+3. For portable ZIPs, right-click **Properties → Unblock** before extracting to avoid per-file prompts.
+4. **Smart App Control typically offers no "Run anyway".** Turning it off reduces protection against unsigned apps and re-enabling it usually requires resetting or reinstalling Windows. Enterprise or security policies that block unsigned executables cannot be bypassed by these steps.
 
 > [!WARNING]
-> The maintainers do not recommend disabling SmartScreen, Smart App Control, or antivirus protection globally just to use this app. Bypassing system warnings or downloading from third-party mirrors increases security risk; you are responsible for any system damage, data loss, or account issues. If the signing policy changes, the release notes are authoritative.
+> Maintainers do not recommend globally disabling Windows security protections just to run this app. If you choose to bypass prompts, you do so at your own risk.
 
-### macOS
+### macOS <span id="macos"></span> {#macos}
 
-Extract `Cafe.Launcher_v*_osx-arm64.zip` and move `Cafe Launcher.app` into Applications (Apple Silicon only). Alternatively, download `cafe-launcher.rb` from the same release and run with Homebrew:
+Extract `Cafe.Launcher_v*_osx-arm64.zip` and move `Cafe Launcher.app` to Applications (Apple Silicon only). Alternatively download `cafe-launcher.rb` and run `brew install --cask ./cafe-launcher.rb` (the cask installs its `mpv` dependency; the ZIP bundles its video runtime). The macOS build can install, update, and repair game files, but **cannot launch the Windows game client**.
 
-```bash
-brew install --cask ./cafe-launcher.rb
-```
+### Linux <span id="linux"></span> {#linux}
 
-The cask installs its mpv dependency; the ZIP already bundles the video runtime. The macOS build can install, update, and repair game files, but cannot currently launch the Windows game client.
+| Package | Install or run | In-app update |
+| --- | --- | --- |
+| DEB / RPM | Install via package manager (pulls `libmpv`); run `cafe-launcher` | Supported (interactive terminal with `sudo`) |
+| Arch package | `sudo pacman -U ./Cafe.Launcher_v*_linux-x64.pkg.tar.zst` | Supported |
+| AppImage | `chmod +x` and run directly | Supported (replaces image in place) |
+| `tar.gz` | Extract fully and run `Cafe.Launcher` | Manual download required |
 
-### Linux
-
-| Package | Installation or launch |
-| --- | --- |
-| DEB / RPM | Install with your distribution's package manager (pulls the `libmpv` dependency automatically) |
-| Arch package | `sudo pacman -U ./Cafe.Launcher_v<version>_linux-x64.pkg.tar.zst` (substitute the actual filename) |
-| AppImage | Mark executable and run directly |
-| `tar.gz` | Extract the full archive and run `Cafe.Launcher` |
-
-System packages provide the `cafe-launcher` command. The bundled portable video runtime requires glibc 2.35 and a libstdc++ providing `GLIBCXX_3.4.29`; on older systems it falls back to a compatible system `libmpv` at fixed system paths, or otherwise to the static background. If no window appears, launch from a terminal and install any missing graphics or font libraries reported there.
-
-Linux x64 AppImage, DEB, RPM (Fedora-based DNF), and Arch packages support `SHA256SUMS`-verified in-app updates: AppImage replaces the current image in place via its bundled updater helper, while system packages run the corresponding package manager with `sudo` in an interactive terminal. `tar.gz` requires manual updates from the release page.
-
-Linux packages do not install Wine, UMU, or Proton. Prepare a [compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only) before launching the game. System packages and AppImage default to suggesting `YostarGames/BlueArchive_JP` under your home directory.
+Bundled video runtimes need glibc 2.35 and `GLIBCXX_3.4.29` (libstdc++), falling back to system `libmpv` or static background when unavailable. If no window appears, run from a terminal and install missing graphics/font libraries. Linux packages do **not** bundle Wine, UMU, or Proton—see [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
 
 ## 4. Complete first-time setup <span id="_4-完成首次设置"></span> {#_4-complete-first-time-setup}
 
-The first-run setup wizard guides you through seven steps:
+The first launch shows a 7-step wizard:
 
-| Step | What to configure |
+| Step | Notes |
 | --- | --- |
-| 1. Welcome | Overview of the global options ahead |
-| 2. Language | Launcher interface language (defaults to Automatic; updates live) |
-| 3. User Agreement and Privacy Policy | Displays embedded legal documents; **scroll to the end** to enable the consent checkbox (cannot continue or skip until accepted) |
-| 4. Game Install Path | Choose a base directory or existing game installation and verify the normalized `YostarGames/BlueArchive_JP` path and status |
-| 5. Download Source | Choose Official (original JP resources) or Cafe (BlueArchive.Cafe Chinese-localized resources) |
-| 6. Proxy | Choose Automatic system proxy, Direct connection (no proxy), or System proxy (prefer manual settings) |
-| 7. Review Your Settings | Verify all choices, use **Edit** to jump back to any step, then click **Finish** |
+| 1. Welcome | Overview of what will be configured |
+| 2. Language | UI language (defaults to system; Simplified/Traditional Chinese, English, Japanese) |
+| 3. Terms & Privacy Policy | You must **scroll to the end** to check agreement. After agreeing, you can **Skip wizard** or press Esc to enter the main window |
+| 4. Game install path | Pick a directory; normalized to end with `YostarGames/BlueArchive_JP` |
+| 5. Download source | **Official** (original Japanese files) or **Cafe** (BlueArchive.Cafe localization resources). Default is Cafe on Chinese systems, Official otherwise |
+| 6. Proxy | Automatic system proxy, direct (no proxy), or system proxy (prefer manual settings) |
+| 7. Confirm settings | Review and click Finish |
 
-Chinese UI cultures default to (and recommend) the Cafe download source; other languages default to Official. Stable builds default to the Stable update channel and prerelease builds to Beta. Theme and motion are configured later under **Settings → Appearance**.
-
-Once you accept the User Agreement and Privacy Policy, you may click **Skip Setup** or press Esc to apply defaults after confirmation. Exiting before accepting closes the launcher without saving settings. If the agreement version updates in a later release, normal startup shows only the agreement step and keeps all existing settings once accepted.
+Stable builds default to the stable update channel and prerelease builds to the beta channel. Quitting before agreeing to the terms closes the launcher without saving anything; future terms updates re-prompt only for agreement, keeping all your other settings.
 
 ## 5. Detect or install the game <span id="_5-识别或安装游戏"></span> {#_5-detect-or-install-the-game}
 
-- **Existing game files**: Pick your existing `BlueArchive_JP` directory during the wizard's Game Install Path step, choose **Locate installed game** in the first-install preparation dialog, or set it later under **Settings → Game**. The launcher reads `manifest.json` and `game-launcher-config.json` to recognize valid installations without redownloading the full game; incomplete files are filled in against the current manifest.
-- **Fresh installation**: Click **Install Game** in the main window, review or edit the path in the preparation dialog, check download size, required space, and **Create desktop shortcut**, then click **Start installation**. Pause and resume are available during download.
+- **Reuse an existing install**: Choose your existing `BlueArchive_JP` folder in the wizard's path step, **Locate installed game** in the install dialog, or **Settings → Game**. The launcher reads `manifest.json` and `game-launcher-config.json` and downloads only missing or mismatched files.
+- **Fresh install**: Click **Install Game** on the main window, review path, download size, disk space, and **Create desktop shortcut**, then click **Start Install**.
 
-![Game download progress (Chinese interface)](../../assets/screenshots/download-progress.webp)
+> [!IMPORTANT]
+> Never run the official launcher and Cafe Launcher against the **same game directory at the same time** for downloads, repairs, or uninstalls.
 
-*Note: Screenshots show the Chinese interface and may come from earlier versions.*
-
-Continue with [Game Operations](/en/cafe-launcher/operations) for day-to-day workflows or [Settings Reference](/en/cafe-launcher/settings) for every option.
+Next, see [Game Operations](/en/cafe-launcher/operations) and enable localization in the [Resource Panel](/en/cafe-launcher/resource-panel).

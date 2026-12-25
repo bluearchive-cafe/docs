@@ -30,7 +30,7 @@ npm run docs:preview
 | .vitepress/config.mts | 站点语言、构建与搜索配置 |
 | .vitepress/locales/ | 中英文导航、侧边栏和主题文案 |
 
-Cafe Launcher 文档按任务拆分：首页 → 安装 → 游戏操作 → 设置 → 资源面板 → 卸载与数据 → 常见问题 → 反馈。
+汉化客户端侧边栏按「平台总览 → 各平台安装 → 使用与配置 → 常见问题」扁平排列；Cafe Launcher 文档按任务拆分：首页 → 安装 → 游戏操作 → 设置 → 资源面板 → 卸载与数据 → 常见问题 → 反馈。下载按钮使用正文内的 `.doc-actions` / `.doc-btn` 样式，不依赖第三方动态徽章图床。
 
 ## 编写与翻译
 
@@ -55,8 +55,10 @@ Cafe Launcher 文档按任务拆分：首页 → 安装 → 游戏操作 → 设
 | 发行包与平台 | [发布工作流](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/.github/workflows/release.yml) |
 | 术语与译名 | [统一术语表](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/UBIQUITOUS_LANGUAGE.md) |
 | 信息处理与诊断内容 | [隐私政策](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md) |
+| 客户端安装包、包名与应用源 | `launcher-pkg-ba-jp` 构建脚本与仓库 workflow、`api.bluearchive.cafe` 状态接口、官网 `src/content/downloads.ts` |
+| 游戏发行商变更与账号继承 | 官网 `src/content/news/publisher-transfer-2027/`、NEXON 官方公告与 Yostar 继承页 |
 
-下载入口与应用内更新检查使用源码仓库 Releases；发行工作流也向发行仓库镜像安装包。历史实机测试只说明当时组合，不作为其他环境或后续版本的兼容保证。
+下载入口与应用内更新检查使用源码仓库 Releases；发行工作流也向发行仓库镜像安装包。历史实机测试只说明当时组合，不作为其他环境或后续版本的兼容保证。写入设置或操作前区分「已发布正式版行为」与「main 分支尚未发布的功能」，后者须明确标注版本状态。
 
 ## 验证与发布
 

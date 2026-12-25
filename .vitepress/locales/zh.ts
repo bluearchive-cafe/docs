@@ -3,59 +3,35 @@ import type { DefaultTheme } from 'vitepress'
 export const zhTheme: DefaultTheme.Config = {
   nav: [
     { text: '首页', link: '/' },
-    { text: '汉化客户端', link: '/guide/', activeMatch: '^/(guide|platform)/' },
+    { text: '汉化客户端', link: '/platform/', activeMatch: '^/(guide|platform)/' },
     { text: 'Cafe Launcher', link: '/cafe-launcher/', activeMatch: '^/cafe-launcher/' },
-    { text: '下载', link: 'https://bluearchive.cafe/download' }
+    { text: '官网下载', link: 'https://bluearchive.cafe/download/' }
   ],
 
   sidebar: [
     {
       text: '汉化客户端',
       items: [
+        { text: '平台总览', link: '/platform/' },
+        { text: 'Android 安装', link: '/platform/android' },
+        { text: 'iOS 安装', link: '/platform/ios' },
+        { text: 'Windows 安装', link: '/platform/windows' },
+        { text: 'macOS 安装', link: '/platform/macos' },
         { text: '使用与配置', link: '/guide/' },
-        { text: '常见问题', link: '/guide/qa' },
-        {
-          text: '按平台安装',
-          collapsed: false,
-          items: [
-            { text: '平台总览', link: '/platform/' },
-            { text: 'Android', link: '/platform/android' },
-            { text: 'iOS', link: '/platform/ios' },
-            { text: 'Windows', link: '/platform/windows' },
-            { text: 'macOS', link: '/platform/macos' }
-          ]
-        }
+        { text: '常见问题', link: '/guide/qa' }
       ]
     },
     {
       text: 'Cafe Launcher',
       items: [
         { text: '项目概览', link: '/cafe-launcher/' },
-        {
-          text: '开始使用',
-          collapsed: false,
-          items: [
-            { text: '安装与首次使用', link: '/cafe-launcher/installation' },
-            { text: '游戏操作', link: '/cafe-launcher/operations' }
-          ]
-        },
-        {
-          text: '配置与管理',
-          collapsed: false,
-          items: [
-            { text: '设置参考', link: '/cafe-launcher/settings' },
-            { text: '资源面板', link: '/cafe-launcher/resource-panel' },
-            { text: '卸载与数据', link: '/cafe-launcher/uninstall' }
-          ]
-        },
-        {
-          text: '排障与支持',
-          collapsed: false,
-          items: [
-            { text: '常见问题', link: '/cafe-launcher/faq' },
-            { text: '反馈指南', link: '/cafe-launcher/feedback' }
-          ]
-        }
+        { text: '安装与首次使用', link: '/cafe-launcher/installation' },
+        { text: '游戏操作', link: '/cafe-launcher/operations' },
+        { text: '设置参考', link: '/cafe-launcher/settings' },
+        { text: '资源面板', link: '/cafe-launcher/resource-panel' },
+        { text: '卸载与数据', link: '/cafe-launcher/uninstall' },
+        { text: '常见问题', link: '/cafe-launcher/faq' },
+        { text: '反馈指南', link: '/cafe-launcher/feedback' }
       ]
     }
   ],
@@ -90,6 +66,9 @@ export const zhTheme: DefaultTheme.Config = {
   sidebarMenuLabel: '菜单',
   returnToTopLabel: '返回顶部',
   langMenuLabel: '切换语言',
+  navMenuLabel: '主导航',
+  mobileMenuLabel: '移动菜单',
+  extraMenuLabel: '更多选项',
   skipToContentLabel: '跳转到内容',
 
   notFound: {

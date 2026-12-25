@@ -3,59 +3,69 @@ layout: home
 
 hero:
   name: BlueArchive.Cafe
-  text: From installation to troubleshooting
-  tagline: Project documentation for the Chinese localization client and Cafe Launcher.
+  text: Blue Archive JP Localization Docs
+  tagline: Installation, configuration, and troubleshooting for the Chinese localization client and Cafe Launcher.
   actions:
     - theme: brand
-      text: Install the localization client
+      text: Install the Client
       link: /en/platform/
+    - theme: alt
+      text: Resource Panel
+      link: /en/cafe-launcher/resource-panel
     - theme: alt
       text: Use Cafe Launcher
       link: /en/cafe-launcher/
 
 features:
-  - title: Start with your platform
-    details: Installation methods and platform notes for Android, iOS, Windows, and macOS.
+  - title: Install by platform
+    details: Android APK, iOS sideloading and app sources, Windows launchers, and macOS PlayCover.
     link: /en/platform/
     linkText: Choose a platform
-  - title: Configure Chinese localization
-    details: Set up translated text, Chinese story voices, images and videos, and your control panel UID.
+  - title: Enable localization
+    details: Features are disabled on first launch. Learn how to toggle text, story voices, and media using your localization UID.
     link: /en/guide/
-    linkText: View configuration
-  - title: Manage the PC game
-    details: Install, update, repair, and launch Blue Archive JP with Cafe Launcher.
+    linkText: Configure localization
+  - title: Use Cafe Launcher
+    details: One-click install, update, repair, and localization management for Windows PCs (with experimental Linux support).
     link: /en/cafe-launcher/
     linkText: Read the launcher guide
-  - title: Resolve common problems
-    details: Find troubleshooting steps for either the localization client or the launcher.
+  - title: Troubleshoot issues
+    details: Separate client issues from launcher issues and jump straight to the right fix.
     link: /en/guide/qa
     linkText: Start troubleshooting
 ---
 
-## Choose a task <span id="选择你要做的事"></span> {#choose-a-task}
+::: warning Publisher transfer on January 20, 2027 (Yostar → NEXON)
+- **Before maintenance begins on January 20, 2027**, link your game account to a Yostar ID and complete the full transfer at the [official transfer page](https://ba-account-migration.yostar.co.jp/) (including the redirect to NEXON). Guest accounts cannot be transferred directly.
+- After maintenance, **Yostar ID login will no longer work for Blue Archive**; sign in with a NEXON account instead.
+- **The current "Blue Archive PC" client and official PC launcher only work until maintenance starts.** The new official PC environment, and ongoing compatibility of the localization client and Cafe Launcher, are subject to official and project announcements.
 
-### Install or configure the Chinese localization client <span id="安装或配置汉化客户端"></span> {#install-or-configure-the-chinese-localization-client}
+Read our [publisher transfer guide](https://bluearchive.cafe/news/publisher-transfer-2027/) (Chinese) and the [official NEXON notice](https://cmn-jp.nexon.com/transfer/bluearchive).
+:::
 
-Choose your device in the [platform overview](/en/platform/). Then follow [Usage and Configuration](/en/guide/) to enable translated text, Chinese main story voices, or localized images and videos.
+## Choosing an approach <span id="选择你要做的事"></span> {#choose-a-task}
 
-> [!IMPORTANT]
-> Localization features are disabled on first launch. Configure them through the control panel in the in-game notices or in your browser. These features provide Chinese localization; the English documentation does not add English game resources.
+| Approach | Best for | Notes |
+| --- | --- | --- |
+| **Localization client** | Playing directly on Android, iOS, or Apple Silicon Macs, or using the modified official launcher on Windows | Modifies client requests; localization starts disabled and must be enabled in the control panel |
+| **Cafe Launcher** | Managing the game and localization on Windows 10 / 11 (experimental Linux support available) | Standalone third-party launcher with Official and Cafe download sources and a Resource Panel |
 
-### Manage the JP game on your computer <span id="在电脑上管理日服游戏"></span> {#manage-the-jp-game-on-your-computer}
+> [!NOTE]
+> The localization provides **Chinese** game content. This English documentation helps English-speaking users install and use the Chinese localization; it does not provide English game resources.
 
-[Cafe Launcher](/en/cafe-launcher/) is a third-party desktop launcher built with .NET and Avalonia. It installs, updates, repairs, and launches the game, with Official and Cafe download sources.
+## Two different kinds of UID <span id="两个容易混淆的-uid"></span> {#uid-types}
 
-Windows x64 is officially supported. Experimental builds are available for macOS Apple Silicon and Linux x64. See [Installation and First Run](/en/cafe-launcher/installation) for packages and platform limitations.
+- **Localization UID**: 8 uppercase Latin letters (e.g. `ABCDEFGH`), generated by the localization server. It stores your control panel / Resource Panel preferences.
+- **In-game numeric UID**: The numeric ID on your in-game profile. It **cannot** be used in the localization control panel.
 
 ## Get help <span id="获取帮助"></span> {#get-help}
 
-- Localization not applied, broken resources, or a client update request: see the [localization FAQ](/en/guide/qa).
-- Launcher download, verification, settings, or update errors: see the [Cafe Launcher FAQ](/en/cafe-launcher/faq).
-- Still stuck: prepare your version, reproduction steps, and logs using the [Feedback Guide](/en/cafe-launcher/feedback).
+- Localization not applied, client update prompts, or broken images: [Localization Client FAQ](/en/guide/qa).
+- Launcher downloads, SmartScreen, game repair, or Resource Panel issues: [Cafe Launcher FAQ](/en/cafe-launcher/faq).
+- Still stuck: follow the [Feedback Guide](/en/cafe-launcher/feedback) or email <feedback@bluearchive.cafe>.
 
 ## Project links <span id="项目入口"></span> {#project-links}
 
-- [BlueArchive.Cafe website](https://bluearchive.cafe/)
-- [Cafe Launcher source](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia)
-- [Cafe Launcher releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases)
+- [BlueArchive.Cafe website](https://bluearchive.cafe/) · [Download page](https://bluearchive.cafe/download/)
+- [Cafe Launcher source](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia) · [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases)
 - [Documentation source](https://github.com/bluearchive-cafe/docs)

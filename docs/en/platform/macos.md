@@ -1,38 +1,47 @@
 # macOS Installation <span id="macos-平台安装文档"></span> {#macos-installation}
 
-These methods run the iOS localization client on Apple Silicon. The separate Cafe Launcher macOS build does not launch the Windows game.
+On Mac you run the iOS localization client, which requires an **Apple Silicon (M-series)** Mac. Intel Macs cannot run PlayCover; use Boot Camp with Windows and follow the [Windows guide](/en/platform/windows) instead.
+
+> [!NOTE]
+> This page covers playing the game on macOS. There is also an experimental [Cafe Launcher macOS build](/en/cafe-launcher/installation#macos) for managing game files, but it **cannot launch the game**.
 
 ## Installation <span id="一、安装"></span> {#installation}
 
-### PlayCover <span id="_1-playcover-安装"></span> {#playcover}
+### 1. PlayCover (recommended) <span id="_1-playcover-安装"></span> {#playcover}
 
-Install [PlayCover](https://playcover.io), then add the [BlueArchive.Cafe app source](https://bluearchive.cafe/playcover) to download, install, and update the client.
+<div class="doc-actions">
+  <a class="doc-btn brand" href="https://download.bluearchive.cafe/playcover/latest">Download Modified PlayCover</a>
+  <a class="doc-btn alt" href="https://bluearchive.cafe/playcover">App source URL</a>
+</div>
 
-> [!WARNING]
-> The app package supports stable PlayCover and the project's modified build, not PlayCover Nightly. The modified build fixes crashes encountered with the nightly build; use it if you need the corresponding features.
-
-The [modified PlayCover disk image](https://download.bluearchive.cafe/playcover/latest) includes source setup and usage instructions.
-
-### Manual installation <span id="_2-手动安装"></span> {#manual-installation}
-
-Download the [macOS app package](https://download.bluearchive.cafe/macos/latest) and install it using [PlayCover](https://playcover.io) or a tool such as [Impactor](https://impactor.claration.dev). Client updates must be installed manually.
+1. Download the **modified PlayCover** (currently the 4.0.0 build) from the link above and follow the instructions inside the `.dmg`.
+2. Add the app source `https://bluearchive.cafe/playcover` inside PlayCover (the DMG includes source setup and usage instructions). Installing from the source supports automatic updates.
+3. The app uses bundle ID `cafe.YostarJP.BlueArchive` and won't overwrite the official app.
 
 > [!WARNING]
-> Tools that rely on free-account self-signing, such as Impactor, require refreshing the app every seven days. Try PlayCover first to avoid that requirement.
+> **Use the modified PlayCover provided here.** It includes compatibility patches for our localized package (including a bundled dylib that bypasses the package-integrity check crash) and is **not compatible with stock PlayCover or PlayCover Nightly**—keep its app installs separate from official PlayCover.
 
-### Fallback method <span id="_3-备用方案"></span> {#fallback-method}
+### 2. Manual installation <span id="_2-手动安装"></span> {#manual-installation}
 
-Download the latest `TableBundles.zip` from the [resource releases](https://github.com/bluearchive-cafe/bluearchive-cafe/releases) and extract it into `~/Library/Containers/ブルアカ/Data/Documents/TableBundles/`.
+<div class="doc-actions">
+  <a class="doc-btn brand" href="https://download.bluearchive.cafe/macos/latest">Download macOS IPA</a>
+</div>
 
-> [!WARNING]
-> This works with the original client but provides translated text only, with incorrect font rendering. Translated notices, Chinese story voices, localized images and videos, the control panel, and login acceleration are unavailable. Text does not update automatically. Use it only as a temporary fallback.
+Import the downloaded IPA into PlayCover (still strongly recommended to use the modified PlayCover to avoid crashes), or sideload with a tool like Impactor. Manual installs **do not auto-update**, and 7-day refresh limits apply when sideloading.
+
+### 3. Fallback: manual text resource pack <span id="_3-备用方案"></span> {#fallback-method}
+
+**Text only, broken fonts**, no control panel, Chinese voices, localized media, or auto-updates. For temporary use only.
+
+Extract `TableBundles.zip` from [Releases](https://github.com/bluearchive-cafe/bluearchive-cafe/releases) into `~/Library/Containers/ブルアカ/Data/Documents/TableBundles/`. If that folder path differs under your user container, locate the matching `ブルアカ` container under `~/Library/Containers/`.
 
 ## FAQ <span id="二、常见问题"></span> {#faq}
 
 ### PlayCover does not start <span id="_1-无法启动-playcover"></span> {#playcover-does-not-start}
 
-PlayCover supports [Apple Silicon Macs](https://support.apple.com/116943), not Intel Macs. For an Intel Mac, consider running Windows through Boot Camp and follow the [Windows instructions](/en/platform/windows).
+- Confirm your Mac uses **Apple Silicon**; Intel Macs cannot run PlayCover.
+- If macOS reports the app is damaged or unverified, make sure you downloaded from the link above and allow it under **System Settings → Privacy & Security** (or follow PlayCover's official quarantine-attribute instructions).
 
 ### “Use of unauthorized apps” appears and the game closes <span id="_2-启动后弹窗提示-use-of-unauthorized-apps-并闪退"></span> {#use-of-unauthorized-apps-appears-and-the-game-closes}
 
-Possible causes include PlayCover Nightly or a modified app package. Try stable PlayCover or the project's modified build, and ensure the package is not modified during installation.
+Commonly caused by **PlayCover Nightly**, mixing stock and modified PlayCover, or modifying the app bundle manually. Remove the current app and reinstall cleanly from the app source using our **modified PlayCover**.

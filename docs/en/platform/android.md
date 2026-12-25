@@ -1,31 +1,45 @@
 # Android Installation <span id="android-平台安装文档"></span> {#android-installation}
 
+Works on Android phones, tablets, and emulators. For x86 emulators without ARM translation, prefer an emulator with ARM support or a physical device.
+
 ## Installation <span id="一、安装说明"></span> {#installation}
 
-### Manual installation <span id="_1-手动安装"></span> {#manual-installation}
+### 1. Manual installation (recommended) <span id="_1-手动安装"></span> {#manual-installation}
 
-Download the [Android client package](https://download.bluearchive.cafe/android/latest) and install it. After client updates, download the new package and install it over the localized client manually.
+<div class="doc-actions">
+  <a class="doc-btn brand" href="https://download.bluearchive.cafe/android/latest">Download Android APK</a>
+  <a class="doc-btn alt" href="https://bluearchive.cafe/download/">Official download page</a>
+</div>
 
-> [!WARNING]
-> Uninstall the original client first. Its signing certificate differs from the localized package, so installing directly over it will fail.
-
-Before uninstalling, you can use a file manager to back up `TableBundles`, `MediaPatch`, and `AssetBundles` under `Android/data/com.YostarJP.BlueArchive/files/` to avoid downloading the resources again.
-
-### Fallback method <span id="_2-备用方案"></span> {#fallback-method}
-
-The [resource archive](https://github.com/bluearchive-cafe/bluearchive-cafe/releases) works with the original official client without reinstalling it. Download the latest `TableBundles.zip` and extract it into `Android/data/com.YostarJP.BlueArchive/files/TableBundles/`.
+1. Download and install the APK. When new versions release, install the new APK **over your existing localization build** without uninstalling it.
+2. On first sign-in, localization is disabled by default—enable features in the [control panel](/en/guide/).
 
 > [!WARNING]
-> This method provides translated text only, with incorrect font rendering. It does not support translated notices, Chinese story voices, localized images and videos, the control panel, or login acceleration. Text does not update automatically. Use it only as a temporary fallback.
+> **The localization build and official client share the same package name but use different signatures.** You must uninstall the official client before installing the localization APK, or installation will fail with a signature conflict.
 
-[Kuyo](https://kuyo.cc) also includes this project's translated text and provides the same localization result as this fallback method.
+> [!TIP]
+> Before uninstalling the official app, back up `TableBundles`, `MediaPatch`, and `AssetBundles` inside `Android/data/com.YostarJP.BlueArchive/files/` and restore them after installing the localization build to avoid re-downloading several GB of data.
+
+### 2. Fallback: manual text resource pack <span id="_2-备用方案"></span> {#fallback-method}
+
+Only for temporary emergencies when you cannot uninstall the official client.
+
+1. Download the latest `TableBundles.zip` from [GitHub Releases](https://github.com/bluearchive-cafe/bluearchive-cafe/releases).
+2. Extract its contents into `Android/data/com.YostarJP.BlueArchive/files/TableBundles/` and restart the game.
+
+> [!WARNING]
+> This fallback provides **translated text only, with broken fonts**. Translated notices, Chinese story voices, localized images/videos, the control panel, and login acceleration are unavailable, and text does not auto-update after game updates. Some accelerators such as [Kuyo](https://kuyo.cc) include the same text localization.
+
+### About the Android installer (beta) <span id="android-installer-beta"></span> {#android-installer-beta}
+
+A test `Cafe.Launcher.Android` (APKS installer) is in beta and hidden by default on the official download page. Test builds are available on [its GitHub Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Android/releases), but most users should use the direct APK above.
 
 ## FAQ <span id="二、常见问题"></span> {#faq}
 
 ### The client cannot be installed <span id="_1-无法安装客户端"></span> {#the-client-cannot-be-installed}
 
-Uninstall the original client before installing the localized one because their signing certificates differ.
+Almost always caused by the official client still being installed. Uninstall the official client first. If you see a parse error, re-download the APK completely.
 
 ### “Use of unauthorized apps” appears and the game closes <span id="_2-启动后弹窗提示-use-of-unauthorized-apps-并闪退"></span> {#use-of-unauthorized-apps-appears-and-the-game-closes}
 
-Possible causes include root access, enabled modules, suspicious installed apps, or a re-signed package. Try removing the relevant apps, restoring the device environment, or changing whether the client is allowed to access the installed-app list.
+The game detected a modified environment: root access, active modules/injection tools, suspicious utility apps, or a re-signed APK. Remove suspicious apps, disable or hide root modules (restoring a clean environment), or reinstall the unmodified APK from our official link. Toggling the system's "installed app list" permission for the game may also help.

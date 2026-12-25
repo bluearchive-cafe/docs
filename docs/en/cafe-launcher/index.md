@@ -1,60 +1,53 @@
 # Cafe Launcher
 
-Cafe Launcher is a community-maintained third-party desktop launcher for Blue Archive JP. It brings installation, updates, repair, launching, and Chinese-localized resource management into one window. If you already installed the game with the official launcher, you can reuse the existing directory without downloading the game again.
+Cafe Launcher is a community-maintained third-party desktop launcher for Blue Archive JP, built by the BlueArchive.Cafe project. It installs, updates, repairs, and launches the game, and manages Chinese localization through its [Resource Panel](/en/cafe-launcher/resource-panel). The latest stable release is **v1.6.1**.
 
-[Download on Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases) | [Installation and First Run](/en/cafe-launcher/installation) | [FAQ](/en/cafe-launcher/faq)
-
-> [!IMPORTANT]
-> This community project is not affiliated with Nexon, Nexon Games, Yostar, or the official Blue Archive team. It does not modify the game process or inject code into it. Read the [User Agreement](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/TERMS.md) and [Privacy Policy](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md) before use; the Simplified Chinese versions are authoritative.
+<div class="doc-actions">
+  <a class="doc-btn brand" href="https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases">Download from Releases</a>
+  <a class="doc-btn alt" href="/en/cafe-launcher/installation">Installation and First Run</a>
+  <a class="doc-btn alt" href="/en/cafe-launcher/faq">FAQ</a>
+</div>
 
 ![Cafe Launcher main window](../../assets/screenshots/main-window.webp)
 
-*Note: Shared screenshots show the Chinese interface and may come from earlier versions. Follow the text for current controls, button locations, and settings groups.*
+*Screenshot for illustration (Chinese UI); refer to the text for current button and group locations.*
+
+> [!IMPORTANT]
+> Cafe Launcher is not affiliated with or endorsed by Nexon, NEXON Games, Yostar, or Blue Archive. The launcher itself does not inject code into the game process, but you are responsible for evaluating the risk of third-party tools and localization resources. See the [Terms](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/TERMS.md) and [Privacy Policy](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md).
 
 ## Start here <span id="从这里开始"></span> {#start-here}
 
-| Your goal | Guide |
+| Goal | Page |
 | --- | --- |
-| Download packages, complete setup, reuse existing files, or install from scratch | [Installation and First Run](/en/cafe-launcher/installation) |
-| Windows shows an unknown publisher or SmartScreen / Smart App Control blocks the app | [Windows security warnings](/en/cafe-launcher/installation#windows-security-warnings) |
-| Download, update, repair, launch, or terminate the game; use tray and log viewer | [Game Operations](/en/cafe-launcher/operations) |
-| Configure paths, proxy, appearance, video backgrounds, and advanced options | [Settings Reference](/en/cafe-launcher/settings) |
-| Enter your localization UID and toggle Chinese-localized resources | [Resource Panel](/en/cafe-launcher/resource-panel) |
-| Remove the game, the launcher, or inspect local user data | [Uninstall and Data](/en/cafe-launcher/uninstall) |
-| Troubleshoot errors, export diagnostics, or open an Issue | [FAQ](/en/cafe-launcher/faq), [Feedback Guide](/en/cafe-launcher/feedback) |
+| Download packages, complete the setup wizard, or import an existing install | [Installation and First Run](/en/cafe-launcher/installation) |
+| SmartScreen / Unknown publisher / Smart App Control warnings | [Windows security warnings](/en/cafe-launcher/installation#windows-security-warnings) |
+| Download, update, repair, launch, terminate game, task and tray behavior | [Game Operations](/en/cafe-launcher/operations) |
+| Paths, proxies, theme/background, video volume, advanced options | [Settings Reference](/en/cafe-launcher/settings) |
+| Enter your localization UID and toggle text, voices, images/videos | [Resource Panel](/en/cafe-launcher/resource-panel) |
+| Uninstall game or launcher, locate local data | [Uninstall and Data](/en/cafe-launcher/uninstall) |
+| Export diagnostic logs and file an issue | [FAQ](/en/cafe-launcher/faq), [Feedback Guide](/en/cafe-launcher/feedback) |
 
 ## Platform status <span id="平台状态"></span> {#platform-status}
 
-| Platform | Architecture | Support level | Game launch | Video backgrounds | In-app launcher self-update |
-| --- | --- | --- | --- | --- | --- |
-| Windows 10 1809+ / Windows 11 | x64 | Supported | Native launch | Bundled | Installer and portable builds |
-| Linux | x64 | Experimental | Separately installed UMU / Proton or Wine | Bundled in portable builds; package manager dependency for system packages | AppImage, DEB, RPM (DNF), and Arch; manual for `tar.gz` |
-| macOS | Apple Silicon | Experimental | Unavailable (install, update, and repair only) | Bundled | Manual from the release page |
+| Platform | Architecture | Support level | Game launch | In-app launcher updates |
+| --- | --- | --- | --- | --- |
+| Windows 10 1809+ / Windows 11 | x64 | **Officially supported** | Native launch | Installer and portable |
+| Linux | x64 | Experimental | Requires your own UMU / Proton or Wine | AppImage, DEB, RPM, Arch supported; `tar.gz` manual |
+| macOS | Apple Silicon | Experimental | **Not supported** (file management only) | Manual from Releases page |
 
-The Windows x64 launcher and updater are published as Native AOT and require no separate .NET installation; macOS and Linux builds bundle the .NET Runtime (Linux AppImage also bundles a Native AOT updater helper). Linux anti-cheat compatibility depends on the runner, Proton build, drivers, and game version; historical hardware testing does not guarantee every setup will work. See [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
+Windows binaries are Native AOT (no .NET install needed); Linux and macOS bundles include the .NET Runtime. Anti-cheat compatibility on Linux varies with runner, Proton, drivers, and game versions—see [Compatibility runtime](/en/cafe-launcher/settings#compatibility-runtime-linux-only).
 
 ## Features <span id="主要能力"></span> {#features}
 
-### Game management <span id="游戏管理"></span> {#game-management}
+- **Game management**: Install, incremental update, CRC64 repair, launch verification, and terminating leftover processes. Reuses existing official launcher folders.
+- **Two download sources**: **Official** serves original Yostar files; **Cafe** serves BlueArchive.Cafe localization resources and works with the Resource Panel.
+- **Desktop experience**: Simplified Chinese, Traditional Chinese, English, and Japanese UI; theme/wallpaper colors; local video backgrounds; system tray; built-in log viewer and ZIP export.
 
-Install, incremental update, repair, launch, terminate the game, and uninstall are centered in the bottom operation panel. Launch verification checks file existence and size; repair validates file contents with CRC64 against the remote manifest. Game uninstall removes the entire game directory by default and displays the exact path and scope before confirmation.
+## Publisher transfer notice <span id="发行商变更"></span> {#publisher-transfer}
 
-### Downloads and networking <span id="下载与网络"></span> {#downloads-and-networking}
-
-Choose between the Official download source and the Cafe download source, with up to 10 concurrent transfers, speed limits, pause, and resume. Exiting normally preserves a recoverable download checkpoint; actively stopping discards that task's recovery record. See [Download and Network settings](/en/cafe-launcher/settings#download-and-network).
-
-### Desktop experience <span id="桌面体验"></span> {#desktop-experience}
-
-Supports English, Simplified Chinese, Traditional Chinese, and Japanese; system, light, and dark themes; motion preferences; wallpaper-derived accent colors; custom images; and local video backgrounds. Appearance edits preview live in Settings and persist only on Save. Includes a system tray, local log viewer, ZIP diagnostics export, and an isolated crash report window.
-
-### Chinese localization resources <span id="汉化资源"></span> {#chinese-localization-resources}
-
-When using the Cafe download source, open the [Resource Panel](/en/cafe-launcher/resource-panel) with an eight-uppercase-letter localization UID to toggle game text, main-story Chinese voice, and images and videos independently. The localization UID is distinct from your numeric in-game account UID.
+On **January 20, 2027**, JP publishing moves from Yostar to NEXON: Yostar ID login ends and the current official PC client environment is retired. Watch official and repository announcements for Cafe Launcher support afterward. See the [publisher transfer guide](https://bluearchive.cafe/news/publisher-transfer-2027/) (Chinese).
 
 ## Project links <span id="项目链接"></span> {#project-links}
 
-- [Source and Issues](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia)
-- [Releases and release notes](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases)
-- [User Agreement (Chinese)](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/TERMS.md)
-- [Privacy Policy (Chinese)](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md)
-- [Third-party licenses](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/THIRD-PARTY-NOTICES.md)
+- [Source and Issues](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia) · [Releases](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases)
+- [Terms](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/TERMS.md) · [Privacy Policy](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/PRIVACY.md) · [Third-party notices](https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/blob/main/THIRD-PARTY-NOTICES.md)
